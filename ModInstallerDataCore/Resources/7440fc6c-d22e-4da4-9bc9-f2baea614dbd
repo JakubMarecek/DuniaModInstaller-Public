@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<PackageInfoReplace>
+	<Replaces>
+		<Replace RequiredFile="databases\generic\activitydescriptor.ndb">
+			<object hash="1F027DA1">
+				<template id="ADa" templateValueID="749989145B072000" templateValueFileName="domino\user\fc6_main\activities\fc6_missions\mis0230\mis0230_b50.mis0230_b50.lua" />
+			</object>
+		</Replace>
+		<Replace RequiredFile="activities\fc6_main\fc6_master\fc6_main.nomad.fcb">
+			<object hash="B946A3F3">
+				<template id="AC" templateValueID="749989145B072000" />
+			</object>
+		</Replace>
+		<Replace RequiredFile="common_depload.dat">
+			<CBinaryResourceContainer ID="domino\user\fc6_main\activities\fc6_missions\mis0230\mis0230_b50.mis0230_b50.lua" addNode="1">
+				<CDominoBoxResource ID="domino\system\delay_v5.lua" />
+			</CBinaryResourceContainer>
+		</Replace>
+	</Replaces>
+	<Templates>
+		<template id="AC">
+			<object hash="507DA888">
+				<object hash="E4807B9E">
+					<field hash="BD865AD7" templateValue="ID" type="BinHex" />
+					<field hash="CB3EDEF1" type="String">CActivityDescriptor</field>
+					<field hash="57C4D76B" type="BinHex">EB2740E8</field>
+				</object>
+				<object hash="0F00A62B">
+					<field hash="CF68E402" type="String">CPreConditionActivityQueryComposite</field>
+					<field hash="25368426" type="BinHex">2662D795</field>
+					<field hash="7AF512F0" type="BinHex">00000000</field>
+					<object hash="58E1D3EC">
+						<object hash="E3727B2D">
+							<object hash="0F00A62B">
+								<field hash="CF68E402" type="String">CPreConditionActivityEnded</field>
+								<field hash="25368426" type="BinHex">729D053F</field>
+								<field hash="8301BC5B" type="BinHex">40000000</field>
+								<object hash="E4807B9E">
+									<field hash="BD865AD7" type="BinHex">3483743266072000</field>
+									<field hash="CB3EDEF1" type="String">CActivityDescriptor</field>
+									<field hash="57C4D76B" type="BinHex">EB2740E8</field>
+								</object>
+							</object>
+						</object>
+					</object>
+				</object>
+				<object hash="9AADAD4B" />
+			</object>
+		</template>
+		<template id="ADa">
+			<object hash="59F2984F">
+				<field hash="CF68E402" type="BinHex">43416374697669747944657363726970746F7200</field>
+				<field hash="25368426" type="BinHex">EB2740E8</field>
+				<field hash="8EDB0295" templateValue="ID" type="BinHex" />
+				<field hash="D91FFFD3" type="String">FC6_Main/Story_Missions/CHAR205/MIS0230/MIS0230_B50</field>
+				<field hash="61FC6B02" type="BinHex">00</field>
+				<object hash="8E07A528">
+					<field hash="BD865AD7" type="BinHex">3291DBE337070000</field>
+					<field hash="CB3EDEF1" type="BinHex">4341637469766974795479706500</field>
+					<field hash="57C4D76B" type="BinHex">1FD9697F</field>
+				</object>
+				<object hash="2AA200DD">
+					<field hash="9BD0BE71" type="BinHex">00000000</field>
+					<field hash="50B28309" type="BinHex">00000000</field>
+					<field hash="7B3D95ED" type="BinHex">00</field>
+					<field hash="D1289662" type="BinHex">00000000</field>
+					<field hash="529EDD01" type="BinHex">FFFFFFFFFFFFFFFF</field>
+					<field hash="8B020CFA" type="BinHex">00</field>
+					<field hash="75000BAB" type="BinHex">01</field>
+					<field hash="DA637B79" type="BinHex">0000000000000000</field>
+					<field hash="22D5E927" type="BinHex">02000000</field>
+					<field hash="D57EA0D1" type="BinHex">00</field>
+					<field hash="99E0701E" type="BinHex">00</field>
+					<field hash="19477BAD" type="BinHex">00</field>
+					<object hash="B87ED5CC">
+						<field hash="C35D8779" type="BinHex">FFFFFFFFFFFFFFFF</field>
+						<field hash="8F4D3F10" type="BinHex">00</field>
+						<field hash="E9A89F2B" type="BinHex">00</field>
+						<field hash="F2CB8227" type="BinHex">01</field>
+						<field hash="9BDE2ED0" type="BinHex">FFFFFFFFFFFFFFFF</field>
+						<field hash="9B965E5E" type="BinHex">01</field>
+						<field hash="1A12A6A4" type="BinHex">FFFFFFFFFFFFFFFF</field>
+						<field hash="3A94711B" type="BinHex">00000000</field>
+						<field hash="D0E12D6A" type="BinHex">00</field>
+						<object hash="674A9E66">
+							<field hash="BD865AD7" type="BinHex">0000000000000000</field>
+							<field hash="CB3EDEF1" type="BinHex">494368617261637465724465736300</field>
+							<field hash="57C4D76B" type="BinHex">0FBD182F</field>
+						</object>
+						<object hash="CEEFA656">
+							<field hash="CA2C2224" type="BinHex">00000000</field>
+							<object hash="CEEFA656">
+								<object hash="8128B922">
+									<object hash="7A4F9921">
+										<field hash="BD865AD7" type="BinHex">0000000000000000</field>
+										<field hash="CB3EDEF1" type="BinHex">43414954616700</field>
+										<field hash="57C4D76B" type="BinHex">5E97047F</field>
+									</object>
+								</object>
+							</object>
+						</object>
+					</object>
+					<object hash="1C66EF78">
+						<field hash="BD865AD7" type="BinHex">0000000000000000</field>
+						<field hash="CB3EDEF1" type="BinHex">43416374697669747947726F757044657363726970746F7200</field>
+						<field hash="57C4D76B" type="BinHex">3E8E12A4</field>
+					</object>
+					<object hash="91959762">
+						<object hash="9A8DA1B3">
+							<field hash="4D222389" type="BinHex">FFFFFFFFFFFFFFFF</field>
+						</object>
+					</object>
+					<object hash="5A3E9192">
+						<field hash="BD865AD7" type="BinHex">0000000000000000</field>
+						<field hash="CB3EDEF1" type="BinHex">49416374697669747944657363726970746F7200</field>
+						<field hash="57C4D76B" type="BinHex">9F3C5595</field>
+					</object>
+					<object hash="19FA0226">
+						<field hash="6ADDD90F" templateValue="FileName" type="String" />
+						<object hash="EBA06EE8">
+							<field hash="BBFFA3C2" type="BinHex">43446F6D696E6F426F785265736F7572636500</field>
+							<field hash="ED4B199F" type="BinHex">EF7FEB59</field>
+							<field hash="8BA0291C" type="BinHex">7265736F7572636500</field>
+							<field hash="8CDE5729" type="BinHex">16F491BC</field>
+							<field hash="8A496577" templateValue="FileName" type="String" />
+							<field hash="3C0BE965" templateValue="FileName" type="ComputeHash64" />
+							<field hash="3F9FF7EB" type="BinHex">01</field>
+						</object>
+						<object hash="52D51A7F" />
+					</object>
+					<object hash="9E8CDF73">
+						<field hash="BE9F03B2" type="BinHex">FFFFFFFFFFFFFFFF</field>
+						<field hash="1B95F58B" type="BinHex">00</field>
+						<field hash="89B78C73" type="BinHex">FFFFFFFFFFFFFFFF</field>
+					</object>
+					<object hash="E97D9158">
+						<object hash="115E1D53">
+							<field hash="50CC1B4F" type="BinHex">00000000</field>
+						</object>
+					</object>
+					<object hash="546075F3" />
+					<object hash="2A1B860C">
+						<field hash="5329AE92" type="BinHex">01</field>
+						<field hash="0330EB3B" type="BinHex">01000000</field>
+						<field hash="B0F2014F" type="BinHex">00</field>
+						<object hash="36887E06">
+							<field hash="BD865AD7" type="BinHex">0000000000000000</field>
+						</object>
+						<object hash="01F71715">
+							<field hash="BD865AD7" type="BinHex">0000000000000000</field>
+						</object>
+						<object hash="90596499">
+							<field hash="BD865AD7" type="BinHex">0000000000000000</field>
+							<field hash="CB3EDEF1" type="BinHex">43496E76656E746F72795061636B446200</field>
+							<field hash="57C4D76B" type="BinHex">487219A1</field>
+						</object>
+					</object>
+					<object hash="3935A8AB">
+						<field hash="93D294D8" type="BinHex">00000000</field>
+						<field hash="E26EF515" type="BinHex">00000000</field>
+					</object>
+					<object hash="2D2D3EB7">
+						<field hash="561D06B4" type="BinHex">0000000000000000</field>
+					</object>
+					<object hash="5C6AE9EA">
+						<field hash="9C8A13FA" type="BinHex">00</field>
+						<field hash="770B894A" type="BinHex">00</field>
+						<field hash="6A5E56AE" type="BinHex">00</field>
+					</object>
+					<object hash="269F27AB" />
+					<object hash="D2267A18" />
+					<object hash="0F5EE68F" />
+					<object hash="F21039F5" />
+					<object hash="68429C1D" />
+					<object hash="DFE81E03" />
+					<object hash="495A02B9" />
+					<object hash="D7436A6F" />
+					<object hash="FEB1222B">
+						<field hash="BD865AD7" type="BinHex">0000000000000000</field>
+					</object>
+					<object hash="6D5D3613">
+						<field hash="BD865AD7" type="BinHex">0000000000000000</field>
+					</object>
+				</object>
+			</object>
+		</template>
+	</Templates>
+</PackageInfoReplace>

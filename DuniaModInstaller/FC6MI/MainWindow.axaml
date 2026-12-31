@@ -1,0 +1,556 @@
+﻿<!-- 
+ * Far Cry 6 Mod Installer
+ * Copyright (C) 2020  Jakub Mareček (info@jakubmarecek.cz)
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with Mod Installer.  If not, see <https://www.gnu.org/licenses/>.
+ -->
+
+<Window x:Class="FC6ModInstaller.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FC6ModInstaller"
+        xmlns:globalCt="clr-namespace:FCModInstaller"
+        xmlns:wpf1="clr-namespace:TheArtOfDev.HtmlRenderer.Avalonia;assembly=ModInstallerData"
+        xmlns:globalData="using:ModInstallerData"
+        x:CompileBindings="True"
+        mc:Ignorable="d"
+		ExtendClientAreaToDecorationsHint="True"
+		ExtendClientAreaChromeHints="NoChrome"
+		ExtendClientAreaTitleBarHeightHint="-1"
+        Title="Far Cry 6 Mod Installer" Height="900" Width="1600" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded"
+        Icon="avares://DuniaModInstaller/FC6MI/farcry6.ico" Name="mainWindow" Closing="MainWindow_Closing" KeyDown="Window_KeyDown" CanResize="true" SizeChanged="mainWindow_SizeChanged" MinHeight="500"
+        Background="Black" Deactivated="MainWindow_Deactivated">
+
+	<Window.Styles>
+		<StyleInclude Source="avares://DuniaModInstaller/FC6MI/Style.axaml" />
+        
+		<Style Selector="Grid.FadeInAnim">
+			<Style Selector="^ Grid#bg"><Style.Animations><Animation Duration="0:0:0.1" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			
+            <Style Selector="^ Rectangle#AnimARect1"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.02" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect2"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.04" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Image#AnimPicTop"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.04" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect3"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.06" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect4"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.08" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect5"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.10" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect6"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.12" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect7"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.14" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect8"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.16" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Image#AnimPicBottom"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.18" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			
+            <Style Selector="^ Grid#Controls"><Style.Animations><Animation Duration="0:0:0.2" Delay="0:0:0.2" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="0"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+		
+            <Style Selector="^ Rectangle#AnimARect1"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect2"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect3"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect4"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect5"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect6"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect7"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Rectangle#AnimARect8"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			
+            <Style Selector="^ Rectangle#AnimBRect1"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect2"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect3"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect3b"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect4"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect4b"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect5"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect5b"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect6"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect6b"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect7"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect8"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+        </Style>
+		<Style Selector="Grid.FadeOutAnim">
+			<Style Selector="^ Grid#bg"><Style.Animations><Animation Duration="0:0:0.1" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            
+            <Style Selector="^ Grid#Controls"><Style.Animations><Animation Duration="0:0:0.2" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			
+            <Style Selector="^ Rectangle#AnimBRect1"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.22" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect2"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.24" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect3"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.26" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect3b"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.26" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Image#AnimPicTop"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.22" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect4"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.28" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect4b"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.28" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect5"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect5b"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect6"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.32" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect6b"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.32" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect7"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.34" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Image#AnimPicBottom"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.34" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+            <Style Selector="^ Rectangle#AnimBRect8"><Style.Animations><Animation Duration="0:0:0.01" Delay="0:0:0.36" IterationCount="1" FillMode="Forward"><KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+        </Style>
+		<Style Selector="Grid.buttonsEditorIn">
+			<Style Selector="^ Button#buttonEditor2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.3" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Button#buttonEditorBack">
+				<Style.Animations>
+					<Animation Duration="0:0:0.3" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+		</Style>
+		<Style Selector="Grid.buttonsEditorOut">
+			<Style Selector="^ Button#buttonEditor2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.3" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Button#buttonEditorBack">
+				<Style.Animations>
+					<Animation Duration="0:0:0.3" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+		</Style>
+	</Window.Styles>
+
+    <Viewbox Stretch="Uniform">
+        <Grid Height="900" Width="1600">
+            <Grid DragDrop.AllowDrop="True" Name="mainGrid">
+                <Image Source="avares://DuniaModInstaller/FC6MI/Resources/Backgrounds/tx_mainmenu_fc6.jpg" Name="backgroundImage" VerticalAlignment="Top" HorizontalAlignment="Left" Height="900" Width="1600" />
+
+                <Image Source="{Binding Bitmap, DataType={x:Type globalData:SnowViewModel}}" Stretch="Uniform" Name="snow" />
+
+                <Image Source="avares://DuniaModInstaller/FC6MI/Resources/Textures/logo_fc6_firecrest_solaryellow.png" RenderOptions.BitmapInterpolationMode="HighQuality" Stretch="Uniform" Margin="30,10,0,0" Height="50" Width="50" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+                <Border BorderThickness="1" BorderBrush="Black" Height="900" Width="1600" />
+                <Rectangle Classes="TopLine01" Margin="0,65,0,0" />
+                <Rectangle Classes="TopLine01" Margin="0,90,0,0" />
+                <TextBlock Classes="Header_FCZ" Text="FAR CRY 6 MOD INSTALLER" Margin="200,-20,200,0" VerticalAlignment="Top" Name="langEntryHeader" PointerPressed="Window_MouseDown" PointerReleased="Window_MouseUp" />
+                <TextBlock Classes="VersionText" Text="Unknown version" Margin="30,70,1000,0" VerticalAlignment="Top" Name="versionText" />
+                <TextBlock Classes="VersionText" Text="FND-003A PB-70G023-0011" Margin="1000,70,30,0" VerticalAlignment="Top" HorizontalAlignment="Right" />
+
+                <TextBlock Classes="RewardsListDesc" Margin="500,110,40,0" VerticalAlignment="Top" Text="" Name="editorListColumnDesc" />
+
+                <wpf1:HtmlPanel Name="packageDescription" Margin="0,100,27,0" VerticalAlignment="Top" HorizontalAlignment="Right" Height="515" Width="945" Background="Transparent" />
+
+                <Grid IsVisible="false" x:Name="firstRunControls">
+                    <Button Classes="ControlButton" Content="X" Name="closeFRButton" Margin="0,8,10,0" Click="Button_exit_Click" />
+
+                    <Label Classes="Header_line_2" Content="SELECT LANGUAGE" Margin="20,100,990,0" VerticalAlignment="Top" />
+                    <ScrollViewer Margin="20,150,0,60" HorizontalAlignment="Left" Width="590">
+                        <ItemsControl x:Name="fric_langs">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="{x:Type globalData:ListButton}">
+                                    <Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,0" Click="Button_fric_langs_Click" PointerEntered="fric_langs_Button_MouseEnter" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <Label Classes="Header_line_2" Content="DESCRIPTION" Margin="630,100,33,0" VerticalAlignment="Top" />
+
+                    <Label Classes="Header_line_2" Content="SELECT SETTINGS FILE" Margin="630,420,33,0" VerticalAlignment="Top" Name="fi_settings_header" />
+                    <ScrollViewer Margin="0,470,20,85" HorizontalAlignment="Right" Width="952">
+                        <ItemsControl x:Name="fric_settings">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="{x:Type globalData:ListButton}">
+                                    <Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,0" Click="Button_fric_settings_Click" PointerEntered="fric_Button_MouseEnter" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <Grid Margin="10,850,10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_33_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_33_m_fc6.png" x:Name="button_fi_continue" Click="Button_fi_continue_Click">CONTINUE</globalCt:NavButton>
+                    </Grid>
+                </Grid>
+
+                <Grid IsVisible="false" x:Name="mainControls">
+                    <Grid IsVisible="false" x:Name="mainControlsMain">
+                        <Button Classes="ControlButtonUpd" Content="U" Name="UpdateButton" Margin="0,8,160,0" IsVisible="false" Click="UpdatesButton_Click" Tag="button_updates"  PointerEntered="Button_editor_MouseEnter" />
+                        <Button Classes="ControlButton" Content="&lt;" Name="expandButton" Margin="0,8,110,0" Click="expandButton_Click" Tag="button_expand"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+                        <Button Classes="ControlButton" Content="_" Name="minimizeButton" Margin="0,8,60,0" Click="MinimizeButton_Click" />
+                        <Button Classes="ControlButton" Content="X" Name="closeButton" Margin="0,8,10,0" Click="Button_exit_Click" />
+                        <globalCt:MITextBox Classes="TextBox" Margin="25,110,0,0" Name="search_input" Tag="Search packages..." TextChanged="Search_input_TextChanged" PointerEntered="Search_input_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+
+                        <Grid Classes="ExtendMenuBg" Margin="0,3,160,0" Height="60" Width="310" HorizontalAlignment="Right" VerticalAlignment="Top" Name="ExpandMenu" IsVisible="false">
+							<Button Classes="ControlButton" Content="D" Name="ClearButton" Margin="0,5,255,0" Click="Button_clear_Click" Tag="button_clear" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+                            <Button Classes="ControlButton" Content="I" Name="InstalledButton" Margin="0,5,205,0" Click="InstalledButton_Click" Tag="button_installed" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+                            <Button Classes="ControlButton" Content="T" Name="PresetButton" Margin="0,5,155,0" Click="PresetButton_Click" Tag="button_preset" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+                            <Button Classes="ControlButton" Content="S" Name="SavesButton" Margin="0,5,105,0" Click="SavesButton_Click" Tag="button_saves" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+                            <Button Classes="ControlButton" Content="P" Name="PatchButton" Margin="0,5,55,0" Click="PatchButton_Click" Tag="button_patch" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+                            <Button Classes="ControlButton" Content="?" Name="wikiButton" Margin="0,5,5,0" Click="WikiButton_Click" Tag="button_wiki" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+                        </Grid>
+
+                        <Grid Margin="10,850,10,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_17_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_17_m_fc6.png" Tag="button_pack" x:Name="button_pack" Click="Button_pack_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" HorizontalAlignment="Left">INSTALL</globalCt:NavButton>
+                            <globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_20_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_20_m_fc6.png" Tag="button_conflicting" x:Name="button_conflicting" Click="button_conflicting_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" HorizontalAlignment="Left" IsVisible="false">TOGGLE CONFLICTS</globalCt:NavButton>
+                            <globalCt:NavButton Grid.Column="1" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_19_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_19_m_fc6.png" Tag="button_editor" x:Name="button_editor" Click="Button_editor_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" HorizontalAlignment="Center" >EDITORS</globalCt:NavButton>
+                            <globalCt:NavButton Grid.Column="2" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_25_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_25_m_fc6.png" Tag="button_restore" x:Name="button_restore" Click="Button_restore_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" HorizontalAlignment="Center" >RESTORE PATCH</globalCt:NavButton>
+                            <globalCt:NavButton Grid.Column="3" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_46_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_46_m_fc6.png" Tag="button_scripts" x:Name="button_scripts" Click="button_scripts_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" HorizontalAlignment="Center">SCRIPTS</globalCt:NavButton>
+                            <globalCt:NavButton Grid.Column="4" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_33_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_33_m_fc6.png" Tag="button_run" x:Name="button_run" Click="Button_run_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" >RUN THE GAME</globalCt:NavButton>
+                        </Grid>
+                    </Grid>
+
+                    <Grid IsVisible="false" x:Name="mainControlsInstalledPkgs">
+                        <Button Classes="ControlButton" Content="X" Name="button_ipclose" Margin="0,8,10,0" Click="button_ipclose_Click" />
+
+                        <Grid Margin="10,850,10,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_33_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_33_m_fc6.png" x:Name="button_ip_apply" Click="button_ip_apply_Click" HorizontalAlignment="Left">SELECT IN MOD INSTALLER</globalCt:NavButton>
+                        </Grid>
+                    </Grid>
+
+
+                    <Label Classes="Header_line_2" Content="Package options" Margin="630, 620, 27, 0" VerticalAlignment="Top" Name="packageOptionHeader" />
+
+                    <ScrollViewer Margin="0, 660, 20, 0" VerticalAlignment="Top" HorizontalAlignment="Right" Width="952" Height="180" Name="packageOptionScrollView">
+                        <StackPanel Orientation="Vertical" Name="internalOptionsList">
+                            <!--<ContentControl Classes="{StaticResource SelectButtonOuter}" Margin="0,0,0,-5" Name="packageOption0">
+                                <Grid>
+                                    <TextBlock Classes="{StaticResource SelectButtonName}" Text="Package option name" Name="packageOptionName0" />
+                                    <TextBlock Classes="{StaticResource SelectButtonText}" Text="__value__" Name="packageOptionSelected0" />
+                                    <Grid Classes="{StaticResource SelectButtonControls}">
+                                        <Grid Classes="{StaticResource SelectButtonControlsInner}">
+                                            <Button Classes="{StaticResource SelectButtonArrow}" Tag="0" />
+                                            <StackPanel Classes="{StaticResource SelectButtonStack}" Name="packageOptionPanel0">
+                                                <Rectangle Classes="{StaticResource SelectButtonRect}" />
+                                            </StackPanel>
+                                            <Button Classes="{StaticResource SelectButtonArrow2}" Tag="0" />
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </ContentControl>
+                            <ContentControl Classes="{StaticResource SelectButtonOuter}" Margin="0,0,0,-5" Name="aa">
+                                <Grid>
+                                    <TextBlock Classes="{StaticResource SelectButtonName}" Text="Package option name" Name="aas" />
+                                    <TextBlock Classes="{StaticResource SelectButtonText}" Text="__value__" Name="asdas" />
+                                    <Grid Classes="{StaticResource SelectButtonControls}">
+                                        <Grid Classes="{StaticResource SelectButtonControlsInner}">
+                                            <Button Classes="{StaticResource SelectButtonArrow}" Tag="0" />
+                                            <StackPanel Classes="{StaticResource SelectButtonStack}" Name="sdcas">
+                                                <Rectangle Classes="{StaticResource SelectButtonRect}" />
+                                            </StackPanel>
+                                            <Button Classes="{StaticResource SelectButtonArrow2}" Tag="0" />
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </ContentControl>
+                            <ContentControl Classes="{StaticResource SelectButtonOuter}" Margin="0,0,0,-5" Name="fdgsb">
+                                <Grid>
+                                    <TextBlock Classes="{StaticResource SelectButtonName}" Text="Package option name" Name="cxvbsd" />
+                                    <TextBlock Classes="{StaticResource SelectButtonText}" Text="__value__" Name="zdfb" />
+                                    <Grid Classes="{StaticResource SelectButtonControls}">
+                                        <Grid Classes="{StaticResource SelectButtonControlsInner}">
+                                            <Button Classes="{StaticResource SelectButtonArrow}" Tag="0" />
+                                            <StackPanel Classes="{StaticResource SelectButtonStack}" Name="zdgfh">
+                                                <Rectangle Classes="{StaticResource SelectButtonRect}" />
+                                            </StackPanel>
+                                            <Button Classes="{StaticResource SelectButtonArrow2}" Tag="0" />
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </ContentControl>
+                            <ContentControl Classes="{StaticResource SelectButtonOuter}" Margin="0,0,0,-5" Name="sfgb">
+                                <Grid>
+                                    <TextBlock Classes="{StaticResource SelectButtonName}" Text="Package option name" Name="cxvzb" />
+                                    <TextBlock Classes="{StaticResource SelectButtonText}" Text="__value__" Name="verst" />
+                                    <Grid Classes="{StaticResource SelectButtonControls}">
+                                        <Grid Classes="{StaticResource SelectButtonControlsInner}">
+                                            <Button Classes="{StaticResource SelectButtonArrow}" Tag="0" />
+                                            <StackPanel Classes="{StaticResource SelectButtonStack}" Name="aser">
+                                                <Rectangle Classes="{StaticResource SelectButtonRect}" />
+                                            </StackPanel>
+                                            <Button Classes="{StaticResource SelectButtonArrow2}" Tag="0" />
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </ContentControl>-->
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <ScrollViewer Margin="20,170,0,60" HorizontalAlignment="Left" Width="590">
+                        <ItemsControl x:Name="ic">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="{x:Type globalData:ListButton}">
+                                    <Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,0" Click="Button_Click" PointerPressed="Button_MouseDoubleClick" PointerEntered="Button_MouseEnter" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+					<Grid Name="noPkgsText" Margin="20,170,0,60" HorizontalAlignment="Left" Width="590" VerticalAlignment="Top" IsVisible="False">
+						<TextBlock Classes="NoPkgs" Name="noPkgsTextC1" Margin="20,100,20,0" Cursor="Hand" PointerReleased="noPkgsText_Click" />
+						<TextBlock Classes="NoPkgs" Name="noPkgsTextC2" Margin="20,250,20,0" />
+					</Grid>
+
+                    <!--<Button Classes="{StaticResource ListButton}" Content="Test package" Tag="0" Margin="800,200,0,85" Click="Button_Click" MouseEnter="Button_MouseEnter" />-->
+                    <!--<Button Classes="{StaticResource ListButtonHeader}" Content="test category" Tag="0" Margin="700,200,0,85" Click="Button_Click" MouseEnter="Button_MouseEnter" />-->
+                </Grid>
+
+                <Grid IsVisible="false" x:Name="scriptsControls">
+                    <Button Classes="ControlButton" Content="X" Name="button_scrclose" Margin="0,8,10,0" Click="button_scrclose_Click" />
+					<globalCt:MITextBox Classes="TextBox" Margin="25,110,0,0" Name="script_search_input" Tag="Search packages..." TextChanged="script_search_input_TextChanged" PointerEntered="Search_input_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+                </Grid>
+
+                <Grid IsVisible="false" x:Name="wikiControls">
+                    <Button Classes="ControlButton" Content="X" Name="button_wclose" Margin="0,8,10,0" Click="Button_wclose_Click" />
+
+                    <ScrollViewer Margin="20,100,0,60" HorizontalAlignment="Left" Width="590">
+                        <ItemsControl x:Name="wic">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="{x:Type globalData:ListButton}">
+                                    <Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,0" PointerEntered="wButton_MouseEnter" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+
+                <Grid IsVisible="false" x:Name="savesControls">
+                    <Button Classes="ControlButton" Content="X" Name="closeButton2" Margin="0,8,10,0" Click="Button_sexit_Click" />
+                    <Button Classes="ControlButton" Content="P" Name="profilePath" Margin="0,8,60,0" Click="ProfilePath_Click" PointerEntered="ProfilePath_MouseEnter" PointerExited="ProfilePath_MouseLeave" />
+
+                    <ScrollViewer Margin="20,100,0,60" HorizontalAlignment="Left" Width="590">
+                        <ItemsControl x:Name="savesList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="{x:Type globalData:ListButton}">
+                                    <Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,0" Click="sButton_Click" PointerEntered="sButton_MouseEnter" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!--<Label Classes="{StaticResource Header_line_2}" Content="Profile path" Margin="20,730,990,0" VerticalAlignment="Top" Name="langEntryProfile" />
+                    <Button Classes="{StaticResource SelectButton}" Name="profilePath" Content="__path__" Margin="20,775,0,0" Click="ProfilePath_Click" Tag="Select your profile path..." MouseEnter="ProfilePath_MouseEnter" MouseLeave="ProfilePath_MouseLeave"/>-->
+
+                    <Label Classes="Header_line_2" Content="Last selected slot" Margin="630,730,27,0" VerticalAlignment="Top" Name="langEntryLastSave" />
+                    <TextBlock Classes="SavesLastSave" Margin="640,780,27,0" VerticalAlignment="Top" Text="__last_save__" Name="lastSave" />
+
+                    <Grid Margin="10,850,10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_30_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_30_m_fc6.png" HorizontalAlignment="Left" Tag="button_sadd" Click="Button_sadd_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_sadd">ADD CURRENT SAVE</globalCt:NavButton>
+                        <globalCt:NavButton Grid.Column="1" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_211_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_211_m_fc6.png" HorizontalAlignment="Left" Tag="button_sdel" Click="Button_sdel_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_sdel">DELETE SELECTED</globalCt:NavButton>
+                        <globalCt:NavButton Grid.Column="2" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_19_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_19_m_fc6.png" HorizontalAlignment="Left" Tag="button_sren" Click="Button_sren_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_sren">RENAME SELECTED</globalCt:NavButton>
+                        <globalCt:NavButton Grid.Column="3" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_33_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_33_m_fc6.png" Tag="button_run" x:Name="button_run2" Click="Button_run_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave">RUN THE GAME</globalCt:NavButton>
+                    </Grid>
+                </Grid>
+
+                <Grid IsVisible="false" x:Name="selectEditorControls">
+                    <Button Classes="InformButton" Margin="0,160,0,0" Opacity="0" Tag="1" Name="buttonEditor2" Click="buttonsEditor_Click" HorizontalAlignment="Center">text</Button>
+                    <Button Classes="InformButton" Margin="0,230,0,0" Opacity="0" Tag="10" Name="buttonEditorBack" Click="buttonsEditor_Click" HorizontalAlignment="Center">text</Button>
+                    <TextBlock Classes="DialogHeader" Text="text" Margin="0,720,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" Name="langEntrySelEditor" />
+                </Grid>
+
+                <Grid IsVisible="false" x:Name="weaponsEditorControls">
+                    <Button Classes="ControlButton" Content="X" Name="button_weclose" Margin="0,8,10,0" Click="button_weclose_Click" />
+					<globalCt:MITextBox Classes="TextBox" Margin="25,110,0,0" Name="weaponsListSearch" Tag="Search..." TextChanged="weaponsListSearch_TextChanged" />
+
+                    <!--<ListBox Classes="RewardsList" KeyboardNavigation.TabNavigation="Local" Margin="20,170,20,60" Name="weaponsList" ScrollViewer.VerticalScrollBarVisibility="Visible">
+		    			<ListBox.Template>
+		    				<ControlTemplate>
+		    					<DockPanel LastChildFill="True">
+		    						<Grid DockPanel.Dock="Top" Height="30">
+		    							<Grid.ColumnDefinitions>
+		    								<ColumnDefinition Width="950"></ColumnDefinition>
+		    								<ColumnDefinition></ColumnDefinition>
+		    								<ColumnDefinition></ColumnDefinition>
+		    								<ColumnDefinition></ColumnDefinition>
+		    								<ColumnDefinition></ColumnDefinition>
+		    								<ColumnDefinition></ColumnDefinition>
+		    								<ColumnDefinition></ColumnDefinition>
+		    								<ColumnDefinition></ColumnDefinition>
+		    							</Grid.ColumnDefinitions>
+		    							<Label Grid.Column="0" Name="langEntryNameHeaderW">Reward name</Label>
+		    							<Label Grid.Column="1"></Label>
+		    							<Label Grid.Column="2"></Label>
+		    							<Label Grid.Column="3"></Label>
+		    							<Label Grid.Column="4"></Label>
+		    							<Label Grid.Column="5"></Label>
+		    							<Label Grid.Column="6"></Label>
+		    							<Label Grid.Column="7"></Label>
+		    						</Grid>
+		    						<ItemsPresenter></ItemsPresenter>
+		    					</DockPanel>
+		    				</ControlTemplate>
+		    			</ListBox.Template>
+		    			<ListBox.ItemTemplate>
+		    				<DataTemplate x:DataType="{x:Type globalData:WeaponEntry}">
+		    					<Grid Margin="0,2">
+		    						<Grid.ColumnDefinitions>
+		    							<ColumnDefinition Width="950"></ColumnDefinition>
+		    							<ColumnDefinition></ColumnDefinition>
+		    							<ColumnDefinition></ColumnDefinition>
+		    							<ColumnDefinition></ColumnDefinition>
+		    							<ColumnDefinition></ColumnDefinition>
+		    							<ColumnDefinition></ColumnDefinition>
+		    							<ColumnDefinition></ColumnDefinition>
+		    							<ColumnDefinition></ColumnDefinition>
+		    						</Grid.ColumnDefinitions>
+		    						<TextBlock Text="{Binding Name}"></TextBlock>
+		    						<TextBox Text="{Binding FireRate}" Grid.Column="1"></TextBox>
+		    						<TextBox Text="{Binding MagSize}" Grid.Column="2"></TextBox>
+		    						<TextBox Text="{Binding UseBulletPhysic}" Grid.Column="3"></TextBox>
+		    						<TextBox Text="{Binding BulletSpeed}" Grid.Column="4"></TextBox>
+		    						<TextBox Text="{Binding BulletGravity}" Grid.Column="5"></TextBox>
+		    						<TextBox Text="{Binding BulletDropDistance}" Grid.Column="6"></TextBox>
+		    						<TextBox Text="{Binding NearFOV}" Grid.Column="7"></TextBox>
+		    					</Grid>
+		    				</DataTemplate>
+		    			</ListBox.ItemTemplate>
+                    </ListBox>-->
+
+					<ScrollViewer Margin="20,170,20,60">
+						<ItemsRepeater Name="weaponsList">
+							<ItemsRepeater.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:WeaponEntry}">
+									<Grid Margin="0,2" Classes.editorRowEdited="{Binding Edited}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="950"></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+										</Grid.ColumnDefinitions>
+										<TextBlock Text="{Binding Name}" Tag="weapname" Classes="RewardsListText" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding FireRate}" Grid.Column="1" Tag="firerate" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding MagSize}" Grid.Column="2" Tag="magsize" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding UseBulletPhysic}" Grid.Column="3" Tag="useBulletPhysic" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding BulletSpeed}" Grid.Column="4" Tag="bulletSpeed" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding BulletGravity}" Grid.Column="5" Tag="bulletGravity" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding BulletDropDistance}" Grid.Column="6" Tag="bulletDropDistance" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding NearFOV}" Grid.Column="7" Tag="nearFOV" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+									</Grid>
+								</DataTemplate>
+							</ItemsRepeater.ItemTemplate>
+						</ItemsRepeater>
+					</ScrollViewer>
+
+                    <Grid Margin="10,850,10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_28_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_28_m_fc6.png" x:Name="button_wesave" Click="button_wesave_Click" HorizontalAlignment="Left">SAVE WEAPONS</globalCt:NavButton>
+                        <globalCt:NavButton Grid.Column="1" Classes="NavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_211_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_211_m_fc6.png" x:Name="button_wedelete" Click="button_wedelete_Click" HorizontalAlignment="Left">DELETE WEAPONS</globalCt:NavButton>
+                    </Grid>
+                </Grid>
+
+                <Grid Background="#99111111" Margin="0,0,0,0" Name="headerPictureViewerBg" PointerReleased="HeaderPictureViewerBg_MouseUp" IsVisible="false" />
+                <TextBlock Classes="Header_FCZ" Text="Drop the file here to install the package" Margin="100,350,100,0" Height="200" VerticalAlignment="Top" Name="packageInstallText" IsVisible="false" />
+                <Image Stretch="Fill" Margin="100,100,100,100" Name="headerPictureViewer" IsVisible="false" PointerReleased="HeaderPictureViewerBg_MouseUp">
+                    <Image.OpacityMask>
+                        <ImageBrush Source="avares://DuniaModInstaller/FC6MI/Resources/Textures/viewer_mask.png" />
+                    </Image.OpacityMask>
+                </Image>
+            </Grid>
+            <Grid Name="animGrid" IsVisible="false">
+                <Grid x:Name="bg" Background="#99111111" Opacity="0" />
+                <Grid Height="850" Width="1310" Name="dialog">
+
+                    <Image Name="AnimPicTop" Opacity="0" Source="avares://DuniaModInstaller/FC6MI/Resources/Textures/tx_msg_topline.png" Margin="110,212,0,0" Height="20" Width="400" VerticalAlignment="Top" HorizontalAlignment="Left" />
+                    <Image Name="AnimPicBottom" Opacity="0" Source="avares://DuniaModInstaller/FC6MI/Resources/Textures/tx_msg_bottomline.png" Margin="0,0,110,204" Height="30" Width="1050" VerticalAlignment="Bottom" HorizontalAlignment="Right" />
+
+                    <Rectangle Name="AnimARect1" Opacity="0" Margin="110,220,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimARect2" Opacity="0" Margin="160,220,0,0" Width="950" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimARect3" Opacity="0" Margin="1110,220,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimARect4" Opacity="0" Margin="1160,220,0,0" Width="40" Height="270" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimARect5" Opacity="0" Margin="160,355,0,0" Width="1000" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimARect6" Opacity="0" Margin="110,355,0,0" Width="50" Height="270" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimARect7" Opacity="0" Margin="160,490,0,0" Width="1000" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimARect8" Opacity="0" Margin="1160,490,0,0" Width="40" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+
+                    <Rectangle Name="AnimRectFull" Margin="110,220,110,225" Fill="#131313" Opacity="0" />
+
+                    <Rectangle Name="AnimBRect1" Opacity="0" Margin="1150,220,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect2" Opacity="0" Margin="1100,220,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect3" Opacity="0" Margin="160,220,0,0" Width="940" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect3b" Opacity="0" Margin="110,355,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect4" Opacity="0" Margin="110,220,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect4b" Opacity="0" Margin="160,355,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect5" Opacity="0" Margin="210,355,0,0" Width="940" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect5b" Opacity="0" Margin="1150,490,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect6" Opacity="0" Margin="1150,355,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect6b" Opacity="0" Margin="1100,490,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect7" Opacity="0" Margin="160,490,0,0" Width="940" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+                    <Rectangle Name="AnimBRect8" Opacity="0" Margin="110,490,0,0" Width="50" Height="135" VerticalAlignment="Top" HorizontalAlignment="Left" Fill="#131313" />
+
+                    <Grid Margin="110,220,110,220" Opacity="0" Name="Controls">
+                        <TextBlock Classes="DialogSmallText" Text="FM 30-184" Margin="70,27,0,0" HorizontalAlignment="Left" />
+                        <TextBlock Classes="DialogSmallText" Text="FND-003A PB-70G023-0011" Margin="0,27,70,0" HorizontalAlignment="Right" />
+
+                        <Rectangle Classes="TopLine02" Margin="60,50,60,0" />
+                        <Image Source="avares://DuniaModInstaller/FC6MI/Resources/Textures/tx_msg_warningicon.png" Name="WarnIcon" Margin="60,65,0,0" Height="90" Width="90" VerticalAlignment="Top" HorizontalAlignment="Left" />
+                        <Rectangle Classes="MsgLine" Margin="170,80,0,0" Height="60" />
+			    		<TextBlock Classes="DialogHeader" Name="dialog_header" Text="SOME HEADER" Margin="200,75,0,0" />
+			    		<Rectangle Classes="TopLine03" Margin="60,170,60,0" />
+
+                        <TextBlock Classes="DialogDesc" Name="dialog_desc" Text="Smaller description" Margin="60,200,60,60" Height="NaN" TextWrapping="Wrap" />
+
+                        <TextBox Classes="DialogTextBox" Margin="60,280,0,0" Name="dialog_input" />
+
+                        <StackPanel Margin="300,345,60,20" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <globalCt:NavButton Classes="DialogNavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_57_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_57_m_fc6.png" Click="button_ok_Click" x:Name="button_ok" >Button OK</globalCt:NavButton>
+			    			<globalCt:NavButton Classes="DialogNavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_1_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_1_m_fc6.png" Click="button_nok_Click" x:Name="button_nok">Button NOK</globalCt:NavButton>
+			    			<globalCt:NavButton Classes="DialogNavButton" Image="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_1_fc6.png" ImageMask="avares://DuniaModInstaller/FC6MI/Resources/Keybindings/tx_key_1_m_fc6.png" Click="button_cancel_Click" x:Name="button_cancel" IsVisible="False">Button cancel</globalCt:NavButton>
+                        </StackPanel>
+
+                        <ContentControl Classes="LoadingPicture1" Name="loadingPic1" Margin="60,65,0,0" IsVisible="False" />
+
+                        <!-- <globalCt:CircularProgressBar Margin="55,60,0,0" Value="1" x:Name="progressBar" IsVisible="False" /> -->
+                        
+                        <Path Name="progressBar" Stroke="{StaticResource ui_brush_yellow}" IsVisible="False" StrokeThickness="3" Margin="55,60,0,0" Width="100" Height="100" HorizontalAlignment="Left" VerticalAlignment="Top" />
+					</Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Viewbox>
+</Window>

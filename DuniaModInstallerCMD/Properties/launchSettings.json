@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "ModInstallerCMD": {
+      "commandName": "Project",
+      "commandLineArgs": "-settings=SettingsFC6.xml -hashes"
+    }
+  }
+}

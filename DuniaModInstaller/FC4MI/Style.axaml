@@ -1,0 +1,1627 @@
+﻿<!-- 
+ * Far Cry 4 Mod Installer
+ * Copyright (C) 2020  Jakub Mareček (info@jakubmarecek.cz)
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with Mod Installer.  If not, see <https://www.gnu.org/licenses/>.
+ -->
+
+<Styles xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:FC4ModInstaller"
+                    xmlns:globalCt="clr-namespace:FCModInstaller"
+                    xmlns:globalData="using:ModInstallerData"
+                    x:CompileBindings="True">
+
+	<StyleInclude Source="avares://UILibrary/StyleContextMenu.axaml" />
+
+	<Styles.Resources>
+		<Color x:Key="ui_mainColor">#ff71e0</Color>
+		<Color x:Key="ui_headerColor">#FFFFFF</Color>
+		<Color x:Key="ui_textColor">#dddddd</Color>
+		<Color x:Key="ui_red">#FFD60000</Color>
+		<SolidColorBrush x:Key="ui_brush_red" Color="#FFD60000" />
+		<local:MarqueeConverter x:Key="MarqueeConverter" />
+		<local:AAAConverter x:Key="AAAConverter" />
+	</Styles.Resources>
+
+	<Style Selector="Button.ListButton, Button.ControlButton, Button.ControlButtonUpd, ContentControl.SelectButtonOuter">
+		<Style Selector="^:pointerover Rectangle#btnborder">
+			<Setter Property="Opacity" Value="1" />
+		</Style>
+		<Style Selector="^:pointerover Rectangle#btngradient">
+			<Setter Property="Opacity" Value="1" />
+		</Style>
+		<Style Selector="^:pointerover:not(:pressed) Rectangle#btngradient">
+			<Style.Animations>
+				<Animation Duration="0:0:8" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aaff4cb4" Offset="0" />
+								<GradientStop Color="#aa9537ca" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="12.5%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aa9537ca" Offset="0" />
+								<GradientStop Color="#aa9537ca" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aaad20c1" Offset="0" />
+								<GradientStop Color="#aaad20c1" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="37.5%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aa9537ca" Offset="0" />
+								<GradientStop Color="#aa9537ca" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aaad20c1" Offset="0" />
+								<GradientStop Color="#aaad20c1" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="62.5%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aa9537ca" Offset="0" />
+								<GradientStop Color="#aa9537ca" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aa9537ca" Offset="0" />
+								<GradientStop Color="#aaff4cb4" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="87.5%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aa9537ca" Offset="0" />
+								<GradientStop Color="#aa9537ca" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aaff4cb4" Offset="0" />
+								<GradientStop Color="#aa9537ca" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:pointerover:not(:pressed) Rectangle#btnborder">
+			<Style.Animations>
+				<Animation Duration="0:0:3" IterationCount="INFINITE" PlaybackDirection="Alternate">
+					<KeyFrame Cue="0%">
+						<Setter Property="Stroke">
+							<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+								<GradientStop Color="#ff71e0" Offset="0"/>
+								<GradientStop Color="#aa3785" Offset="1"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Stroke">
+							<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+								<GradientStop Color="#d876ff" Offset="0"/>
+								<GradientStop Color="#6d44a5" Offset="1"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+
+		<Style Selector="^:not(:pointerover) Rectangle#btnborder">
+			<Setter Property="Opacity" Value="0" />
+		</Style>
+		<Style Selector="^:not(:pointerover) Rectangle#btngradient">
+			<Setter Property="Opacity" Value="0" />
+		</Style>
+
+		<Style Selector="^:pressed Rectangle#btnborder">
+			<Style.Animations>
+				<Animation Duration="0:0:0.5" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="0%">
+						<Setter Property="Stroke">
+							<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+								<GradientStop Color="#5aadff" Offset="0"/>
+								<GradientStop Color="#2995ff" Offset="1"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="40%">
+						<Setter Property="Stroke">
+							<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+								<GradientStop Color="#5aadff" Offset="0"/>
+								<GradientStop Color="#2995ff" Offset="1"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Stroke">
+							<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+								<GradientStop Color="#ff71e0" Offset="0"/>
+								<GradientStop Color="#aa3785" Offset="1"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:pressed Rectangle#btngradient">
+			<Style.Animations>
+				<Animation Duration="0:0:0.5" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="0%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#0081ff" Offset="0"/>
+								<GradientStop Color="#0081ff" Offset="1"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="40%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#0081ff" Offset="0"/>
+								<GradientStop Color="#0081ff" Offset="1"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Fill">
+							<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+								<GradientStop Color="#aa9537ca" Offset="0" />
+								<GradientStop Color="#aa9537ca" Offset="1" />
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+	</Style>
+
+	<Style Selector="globalCt|NavButton.NavButton">
+		<Setter Property="Height" Value="100"/>
+		<Setter Property="HorizontalAlignment" Value="Right"/>
+		<Setter Property="VerticalAlignment" Value="Center"/>
+		<Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Cursor" Value="Hand" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="globalCt:NavButton">
+					<Grid>
+						<Rectangle Margin="30,35,0,35" Name="btnbackground">
+							<Rectangle.Fill>
+								<SolidColorBrush Color="#88000000"/>
+							</Rectangle.Fill>
+						</Rectangle>
+						<StackPanel Orientation="Horizontal">
+							<Grid>
+								<Rectangle Height="50" Name="btnimagesh">
+									<Rectangle.Fill>
+										<SolidColorBrush Color="#fff"/>
+									</Rectangle.Fill>
+									<Rectangle.OpacityMask>
+										<ImageBrush Source="{Binding Path=(globalCt:NavButton.Image), RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}}"/>
+									</Rectangle.OpacityMask>
+									<Rectangle.Effect>
+									</Rectangle.Effect>
+								</Rectangle>
+								<Image Name="btnimage" Height="50" Source="{Binding Path=(globalCt:NavButton.Image), RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}}">
+									<Image.Effect>
+									</Image.Effect>
+								</Image>
+								<Rectangle Height="50" Name="btnimagetint">
+									<Rectangle.Fill>
+										<SolidColorBrush Color="#00000000"/>
+									</Rectangle.Fill>
+									<Rectangle.OpacityMask>
+										<ImageBrush Source="{Binding Path=(globalCt:NavButton.Image), RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}}"/>
+									</Rectangle.OpacityMask>
+								</Rectangle>
+							</Grid>
+							<TextBlock Name="btntext" Text="{TemplateBinding Content}" Margin="0,0,10,0" VerticalAlignment="Center" FontSize="25" FontWeight="Medium"  FontFamily="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT" >
+								<TextBlock.Foreground>
+									<SolidColorBrush Color="White" />
+								</TextBlock.Foreground>
+								<TextBlock.Effect>
+									<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="1" Direction="315"/>
+								</TextBlock.Effect>
+							</TextBlock>
+						</StackPanel>
+
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Style Selector="^:pointerover Image#btnimage">
+			<Setter Property="Effect">
+				<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#da64d4"/>
+			</Setter>
+		</Style>
+		<Style Selector="^:pointerover Rectangle#btnimagesh">
+			<Setter Property="Effect">
+				<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#da64d4" />
+			</Setter>
+		</Style>
+		<Style Selector="^:pointerover:not(:pressed) Rectangle#btnbackground">
+			<Style.Animations>
+				<Animation Duration="0:0:0.5" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="0%">
+						<Setter Property="Fill" Value="#ffda64d4"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Fill" Value="#ff9059b8"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:pointerover Image#btnimage">
+			<Style.Animations>
+				<Animation Duration="0:0:0.5" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="0%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ffda64d4" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ff9059b8" />
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:pointerover Rectangle#btnimagesh">
+			<Style.Animations>
+				<Animation Duration="0:0:0.5" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="0%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ffda64d4" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ff9059b8" />
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:pointerover:not(:pressed) Rectangle#btnbackground">
+			<Style.Animations>
+				<Animation Duration="0:0:2" Delay="0:0:0.5" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="Fill" Value="#ff9059b8"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="Fill" Value="#bba1399e"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="Fill" Value="#bb9059b8"/>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="Fill" Value="#ffd477e7"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Fill" Value="#ff9059b8"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:pointerover Image#btnimage">
+			<Style.Animations>
+				<Animation Duration="0:0:2" Delay="0:0:0.5" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ff9059b8" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ffa1399e" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ff9059b8" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ffd477e7" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ff9059b8" />
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:pointerover Rectangle#btnimagesh">
+			<Style.Animations>
+				<Animation Duration="0:0:2" Delay="0:0:0.5" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ff9059b8" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ffa1399e" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ff9059b8" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ffd477e7" />
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="30" Direction="0" Opacity="1" Color="#ff9059b8" />
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+
+		<Style Selector="^:not(:pointerover) Rectangle#btnbackground">
+			<Style.Animations>
+				<Animation Duration="0:0:0.01" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="100%">
+						<Setter Property="Fill" Value="#88000000"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:not(:pointerover) Image#btnimage">
+			<Style.Animations>
+				<Animation Duration="0:0:0.01" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="100%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect Opacity="0" />
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:not(:pointerover) Rectangle#btnimagesh">
+			<Style.Animations>
+				<Animation Duration="0:0:0.01" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="100%">
+						<Setter Property="Effect">
+							<DropShadowDirectionEffect Opacity="0" />
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+
+		<Style Selector="^:pressed Rectangle#btnbackground">
+			<Style.Animations>
+				<Animation Duration="0:0:0.7" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="0%">
+						<Setter Property="Fill" Value="#0081ff"/>
+					</KeyFrame>
+					<KeyFrame Cue="28.57%">
+						<Setter Property="Fill" Value="#0081ff"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Fill" Value="#88000000"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:pressed Rectangle#btnimagetint">
+			<Style.Animations>
+				<Animation Duration="0:0:0.7" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="0%">
+						<Setter Property="Fill" Value="#ee0081ff"/>
+					</KeyFrame>
+					<KeyFrame Cue="28.57%">
+						<Setter Property="Fill" Value="#ee0081ff"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Fill" Value="#00000000"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^:not(:pointerover):not(:pressed) Rectangle#btnimagetint">
+			<Style.Animations>
+				<Animation Duration="0:0:0.1" IterationCount="1" FillMode="Forward">
+					<KeyFrame Cue="100%">
+						<Setter Property="Fill" Value="#00000000"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+
+		<Style Selector="^[IsEnabled=false] TextBlock#btntext">
+			<Setter Property="Foreground" Value="#888" />
+		</Style>
+	</Style>
+	<Style Selector="Button.ListButton">
+		<Setter Property="Height" Value="45"/>
+		<Setter Property="Width" Value="560"/>
+		<Setter Property="HorizontalAlignment" Value="Left"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+		<Setter Property="Cursor" Value="Hand" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Grid>
+						<Rectangle Name="btnbackground">
+							<Rectangle.Fill>
+								<SolidColorBrush Opacity="0.3" Color="Black"/>
+							</Rectangle.Fill>
+						</Rectangle>
+						<Rectangle Name="btngradient" Opacity="0">
+							<Rectangle.Fill>
+								<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+									<GradientStop Color="#aaff4cb4" Offset="0" />
+									<GradientStop Color="#aa9537ca" Offset="1" />
+								</LinearGradientBrush>
+							</Rectangle.Fill>
+						</Rectangle>
+
+						<Rectangle Name="btnborder" StrokeThickness="4" Opacity="0" >
+							<Rectangle.Stroke>
+								<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+									<GradientStop Color="#aa3785" Offset="0"/>
+									<GradientStop Color="#ff71e0"  Offset="1"/>
+								</LinearGradientBrush>
+							</Rectangle.Stroke>
+						</Rectangle>
+
+						<Rectangle Name="btngradient_completed" Opacity="{Binding StlCompleted, DataType={x:Type globalData:ListButton}}">
+							<Rectangle.Fill>
+								<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+									<GradientStop Color="#aa9537ca" Offset="0" />
+									<GradientStop Color="#aaff4cb4" Offset="1" />
+								</LinearGradientBrush>
+							</Rectangle.Fill>
+						</Rectangle>
+						<Rectangle Name="btngradient_disabled" Opacity="{Binding StlDisabled, DataType={x:Type globalData:ListButton}}">
+							<Rectangle.Fill>
+								<LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%" >
+									<GradientStop Color="{StaticResource ui_red}" Offset="-0.2" />
+									<GradientStop Color="Black" Offset="0.8" />
+								</LinearGradientBrush>
+							</Rectangle.Fill>
+						</Rectangle>
+						<Rectangle Name="btnborder_completed" StrokeThickness="4" Opacity="{Binding StlCompleted, DataType={x:Type globalData:ListButton}}">
+							<Rectangle.Stroke>
+								<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+									<GradientStop Color="#ff71e0"  Offset="0"/>
+									<GradientStop Color="#aa3785" Offset="1"/>
+								</LinearGradientBrush>
+							</Rectangle.Stroke>
+						</Rectangle>
+						<Rectangle Name="btnborder_disabled" Stroke="{StaticResource ui_brush_red}" StrokeThickness="4" Opacity="{Binding StlDisabled, DataType={x:Type globalData:ListButton}}" />
+						<Image Name="btnico_completed" Source="avares://DuniaModInstaller/FC4MI/Resources/Textures/ico_completed.png" Height="25" VerticalAlignment="Top" HorizontalAlignment="Right" Opacity="{Binding StlCompleted, DataType={x:Type globalData:ListButton}}" Margin="0,10,7,0" />
+						<Image Name="btnico_disabled" Source="avares://DuniaModInstaller/FC4MI/Resources/Textures/ico_disabled.png" Height="25" VerticalAlignment="Top" HorizontalAlignment="Right" Opacity="{Binding StlDisabled, DataType={x:Type globalData:ListButton}}" Margin="0,10,7,0" />
+
+						<Grid ClipToBounds="true" Margin="10,0,40,0">
+							<Grid.Background>
+								<SolidColorBrush Opacity="0.01" Color="Black"/>
+							</Grid.Background>
+
+							<Viewbox Stretch="None" HorizontalAlignment="Left">
+								<TextBlock Name="btntext" Text="{TemplateBinding Content}" Margin="0,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="22"
+                                               FontWeight="Medium"  FontFamily="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT" >
+									<TextBlock.Foreground>
+										<SolidColorBrush Color="White" />
+									</TextBlock.Foreground>
+									<TextBlock.RenderTransform>
+										<TranslateTransform X="0" />
+									</TextBlock.RenderTransform>
+									<TextBlock.Effect>
+										<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="1" Direction="315"/>
+									</TextBlock.Effect>
+								</TextBlock>
+							</Viewbox>
+						</Grid>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Style Selector="^:pointerover TextBlock#btntext">
+			<Style.Animations>
+				<Animation Duration="0:0:3" IterationCount="INFINITE" Easing="SineEaseInOut" PlaybackDirection="Alternate">
+					<KeyFrame Cue="0%">
+						<Setter Property="TranslateTransform.X" Value="0"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="TranslateTransform.X" Value="{Binding $parent[TextBlock#btntext].Bounds.Width, Converter={StaticResource MarqueeConverter}}"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+	</Style>
+	<Style Selector="Button.ListButtonHeader">
+		<Setter Property="Height" Value="45"/>
+		<Setter Property="Width" Value="560"/>
+		<Setter Property="HorizontalAlignment" Value="Left"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+		<Setter Property="Cursor" Value="Hand" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Grid>
+						<Image Source="avares://DuniaModInstaller/FC4MI/Resources/Textures/list_header_fc4.png" Height="45" Width="560" Stretch="Fill" />
+						<Rectangle>
+							<Rectangle.Fill>
+								<SolidColorBrush Opacity="0.5" Color="Black"/>
+							</Rectangle.Fill>
+						</Rectangle>
+						<StackPanel Orientation="Horizontal" Background="#01000000" ClipToBounds="true" Margin="10,0,40,0" HorizontalAlignment="Center">
+							<Image Name="btnimage" Source="avares://DuniaModInstaller/FC4MI/Resources/Textures/Golden_Path_logo.png" RenderOptions.BitmapInterpolationMode="HighQuality" Height="40" Width="80" />
+							<TextBlock Name="btntext" Text="{TemplateBinding Content}" Margin="0,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22"
+                                           FontWeight="Bold"  FontFamily="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT" >
+								<TextBlock.Foreground>
+									<SolidColorBrush Color="White" />
+								</TextBlock.Foreground>
+								<TextBlock.RenderTransform>
+									<TranslateTransform X="0" />
+								</TextBlock.RenderTransform>
+								<TextBlock.Effect>
+									<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="1" Direction="315"/>
+								</TextBlock.Effect>
+							</TextBlock>
+						</StackPanel>
+						<StackPanel Orientation="Horizontal" Background="#01000000" ClipToBounds="true" Margin="10,0,10,0" HorizontalAlignment="Right">
+							<Image Classes.isCollapsed="{Binding ButtonIsCollapsed, DataType={x:Type globalData:ListButton}}" Source="avares://DuniaModInstaller/FC4MI/Resources/Textures/tx_arrow_01.png" Height="18" Width="18" RenderTransformOrigin="50%,50%">
+								<Image.RenderTransform>
+									<RotateTransform Angle="270" />
+								</Image.RenderTransform>
+								<Image.Styles>
+									<Style Selector="Image.isCollapsed">
+										<Setter Property="RenderTransform" Value="rotate(0deg)"/>
+									</Style>
+								</Image.Styles>
+							</Image>
+						</StackPanel>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="Button.ControlButton">
+		<Setter Property="Height" Value="40"/>
+		<Setter Property="Width" Value="40"/>
+		<Setter Property="HorizontalAlignment" Value="Right"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Cursor" Value="Hand" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Grid>
+						<Rectangle Name="btnbackground">
+							<Rectangle.Fill>
+								<SolidColorBrush Opacity="0.3" Color="Black"/>
+							</Rectangle.Fill>
+						</Rectangle>
+
+						<Rectangle Name="btngradient" Opacity="0">
+							<Rectangle.Fill>
+								<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+									<GradientStop Color="#aaff4cb4" Offset="0" />
+									<GradientStop Color="#aa9537ca" Offset="1" />
+								</LinearGradientBrush>
+							</Rectangle.Fill>
+						</Rectangle>
+
+						<Rectangle Name="btnborder" StrokeThickness="4" Opacity="0" >
+							<Rectangle.Stroke>
+								<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+									<GradientStop Color="#aa3785" Offset="0"/>
+									<GradientStop Color="#ff71e0"  Offset="1"/>
+								</LinearGradientBrush>
+							</Rectangle.Stroke>
+						</Rectangle>
+
+						<Grid ClipToBounds="true" Margin="0,0,0,0">
+							<TextBlock Name="btntext" Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="25" FontWeight="Bold"
+                                           FontFamily="avares://DuniaModInstaller/Resources/Fonts/FARCEB.ttf#FarCry" >
+								<TextBlock.Foreground>
+									<SolidColorBrush Color="White" />
+								</TextBlock.Foreground>
+							</TextBlock>
+						</Grid>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="Button.ControlButtonUpd">
+		<Setter Property="Height" Value="40"/>
+		<Setter Property="Width" Value="40"/>
+		<Setter Property="HorizontalAlignment" Value="Right"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Cursor" Value="Hand" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Grid>
+						<Rectangle Name="btnbackground">
+							<Rectangle.Fill>
+								<SolidColorBrush Opacity="1" Color="Orange"/>
+							</Rectangle.Fill>
+						</Rectangle>
+
+						<Rectangle Name="btngradient" Opacity="0">
+							<Rectangle.Fill>
+								<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+									<GradientStop Color="#aaff4cb4" Offset="0" />
+									<GradientStop Color="#aa9537ca" Offset="1" />
+								</LinearGradientBrush>
+							</Rectangle.Fill>
+						</Rectangle>
+
+						<Rectangle Name="btnborder" StrokeThickness="4" Opacity="0" >
+							<Rectangle.Stroke>
+								<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+									<GradientStop Color="#aa3785" Offset="0"/>
+									<GradientStop Color="#ff71e0"  Offset="1"/>
+								</LinearGradientBrush>
+							</Rectangle.Stroke>
+						</Rectangle>
+
+						<Grid ClipToBounds="true" Margin="0,0,0,0">
+							<TextBlock Name="btntext" Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="25" FontWeight="Bold"
+                                           FontFamily="avares://DuniaModInstaller/Resources/Fonts/FARCEB.ttf#FarCry" >
+								<TextBlock.Foreground>
+									<SolidColorBrush Color="White" />
+								</TextBlock.Foreground>
+							</TextBlock>
+						</Grid>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="TextBox.DialogTextBox">
+		<Setter Property="Height" Value="50"/>
+		<Setter Property="Width" Value="400"/>
+		<Setter Property="HorizontalAlignment" Value="Left"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+		<Setter Property="CaretBrush">
+			<Setter.Value>
+				<SolidColorBrush Color="White" />
+			</Setter.Value>
+		</Setter>
+		<Setter Property="Foreground">
+			<Setter.Value>
+				<SolidColorBrush Color="White" />
+			</Setter.Value>
+		</Setter>
+		<Setter Property="FontSize" Value="20"/>
+		<Setter Property="FontWeight" Value="Medium"/>
+		<Setter Property="FontFamily" Value="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT"/>
+		<Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Cursor" Value="Ibeam" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="TextBox">
+					<Grid>
+						<Border BorderThickness="0">
+							<ScrollViewer Margin="0" x:Name="PART_ContentHost" />
+						</Border>
+						<Border BorderThickness="4">
+							<Border.BorderBrush>
+								<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+									<GradientStop Color="#ff71e0"  Offset="0"/>
+									<GradientStop Color="#aa3785" Offset="1"/>
+								</LinearGradientBrush>
+							</Border.BorderBrush>
+						</Border>
+
+						<ScrollViewer  Margin="15,9,15,0"
+							Name="PART_ScrollViewer"
+									  AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+									  BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}"
+									  HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+									  IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+									  VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+							<TextPresenter
+								Name="PART_TextPresenter"
+								CaretBrush="{TemplateBinding CaretBrush}"
+								CaretIndex="{TemplateBinding CaretIndex}"
+								LineHeight="{TemplateBinding LineHeight}"
+								LetterSpacing="{TemplateBinding LetterSpacing}"
+								PasswordChar="{TemplateBinding PasswordChar}"
+								RevealPassword="{TemplateBinding RevealPassword}"
+								SelectionBrush="{TemplateBinding SelectionBrush}"
+								SelectionEnd="{TemplateBinding SelectionEnd}"
+								SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+								SelectionStart="{TemplateBinding SelectionStart}"
+								Text="{TemplateBinding Text,Mode=TwoWay}"
+								TextAlignment="{TemplateBinding TextAlignment}"
+								TextWrapping="{TemplateBinding TextWrapping}" />
+						</ScrollViewer>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="globalCt|MITextBox.TextBox">
+		<Setter Property="Height" Value="45"/>
+		<Setter Property="Width" Value="560"/>
+		<Setter Property="HorizontalAlignment" Value="Left"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+		<Setter Property="CaretBrush">
+			<Setter.Value>
+				<SolidColorBrush Color="White" />
+			</Setter.Value>
+		</Setter>
+		<Setter Property="Foreground">
+			<Setter.Value>
+				<SolidColorBrush Color="White" />
+			</Setter.Value>
+		</Setter>
+		<Setter Property="FontSize" Value="21"/>
+		<Setter Property="FontWeight" Value="Medium"/>
+		<Setter Property="FontFamily" Value="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT"/>
+		<Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Cursor" Value="Ibeam" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="globalCt:MITextBox">
+					<Grid>
+						<Border BorderThickness="0">
+							<ScrollViewer Margin="0" x:Name="PART_ContentHost" />
+						</Border>
+						<Border BorderThickness="4">
+							<Border.BorderBrush>
+								<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+									<GradientStop Color="#ff71e0"  Offset="0"/>
+									<GradientStop Color="#aa3785" Offset="1"/>
+								</LinearGradientBrush>
+							</Border.BorderBrush>
+						</Border>
+						<TextBlock Name="placeholder" IsHitTestVisible="False" Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Tag}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="20,0,0,0" Foreground="#FF6E6E6E"
+								   FontFamily="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT" FontSize="21" FontWeight="Medium">
+						</TextBlock>
+						<ScrollViewer  Margin="15,9,15,0"
+							Name="PART_ScrollViewer"
+									  AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+									  BringIntoViewOnFocusChange="{TemplateBinding (ScrollViewer.BringIntoViewOnFocusChange)}"
+									  HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+									  IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+									  VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+							<TextPresenter
+								Name="PART_TextPresenter"
+								CaretBrush="{TemplateBinding CaretBrush}"
+								CaretIndex="{TemplateBinding CaretIndex}"
+								LineHeight="{TemplateBinding LineHeight}"
+								LetterSpacing="{TemplateBinding LetterSpacing}"
+								PasswordChar="{TemplateBinding PasswordChar}"
+								RevealPassword="{TemplateBinding RevealPassword}"
+								SelectionBrush="{TemplateBinding SelectionBrush}"
+								SelectionEnd="{TemplateBinding SelectionEnd}"
+								SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+								SelectionStart="{TemplateBinding SelectionStart}"
+								Text="{TemplateBinding Text,Mode=TwoWay}"
+								TextAlignment="{TemplateBinding TextAlignment}"
+								TextWrapping="{TemplateBinding TextWrapping}" />
+						</ScrollViewer>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Style Selector="^:hastext TextBlock#placeholder">
+			<Setter Property="IsVisible" Value="false" />
+		</Style>
+	</Style>
+	<Style Selector="ContentControl.SelectButtonOuter">
+		<Setter Property="Height" Value="45"/>
+		<Setter Property="Width" Value="935"/>
+		<Setter Property="HorizontalAlignment" Value="Left"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="ContentControl">
+					<Grid>
+						<Rectangle Name="btnbackground">
+							<Rectangle.Fill>
+								<SolidColorBrush Opacity="0.3" Color="Black"/>
+							</Rectangle.Fill>
+						</Rectangle>
+						<Rectangle Name="btngradient" Opacity="0">
+							<Rectangle.Fill>
+								<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%" >
+									<GradientStop Color="#aaff4cb4" Offset="0" />
+									<GradientStop Color="#aa9537ca" Offset="1" />
+								</LinearGradientBrush>
+							</Rectangle.Fill>
+						</Rectangle>
+
+						<Rectangle Name="btnborder" StrokeThickness="4" Opacity="0" >
+							<Rectangle.Stroke>
+								<LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+									<GradientStop Color="#ff71e0"  Offset="1"/>
+									<GradientStop Color="#aa3785" Offset="0"/>
+								</LinearGradientBrush>
+							</Rectangle.Stroke>
+						</Rectangle>
+
+						<ContentPresenter Content="{TemplateBinding Content}" />
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="Button.SelectButtonArrow">
+		<Setter Property="Height" Value="45"/>
+		<Setter Property="Width" Value="36"/>
+		<Setter Property="HorizontalAlignment" Value="Left"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Cursor" Value="Hand" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Grid>
+						<Image Name="btnarrow" Source="avares://DuniaModInstaller/FC4MI/Resources/Textures/arrow.png" RenderTransformOrigin="50%,50%" Margin="7,0,0,0" Height="35" VerticalAlignment="Center" HorizontalAlignment="Left" Opacity="1" >
+							<Image.RenderTransform>
+								<RotateTransform Angle="180" />
+							</Image.RenderTransform>
+						</Image>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="Button.SelectButtonArrow2">
+		<Setter Property="Height" Value="45"/>
+		<Setter Property="Width" Value="36"/>
+		<Setter Property="HorizontalAlignment" Value="Right"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Cursor" Value="Hand" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Grid>
+						<Image Name="btnarrow" Source="avares://DuniaModInstaller/FC4MI/Resources/Textures/arrow.png" Margin="7,0,0,0" Height="35" VerticalAlignment="Center" HorizontalAlignment="Left" Opacity="1" />
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="TextBlock.SavesLastSave">
+		<Setter Property="FontSize" Value="18"/>
+		<Setter Property="Foreground" Value="White"/>
+		<Setter Property="Background" Value="Transparent" />
+		<Setter Property="FontFamily" Value="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT"/>
+	</Style>
+
+	<Style Selector="Grid.SelectButtonControls">
+		<Setter Property="Margin" Value="0,0,0,0" />
+		<Setter Property="Background" Value="#01000000" />
+		<Setter Property="Opacity" Value="0" />
+
+		<Style Selector="^:pointerover">
+			<Setter Property="Opacity" Value="1" />
+		</Style>
+	</Style>
+	<Style Selector="Grid.SelectButtonControlsInner">
+		<Setter Property="Margin" Value="470,0,0,0" />
+		<Setter Property="Background" Value="#01000000" />
+	</Style>
+	<Style Selector="TextBlock.SelectButtonName">
+		<Setter Property="FontSize" Value="21"/>
+		<Setter Property="HorizontalAlignment" Value="Left"/>
+		<Setter Property="VerticalAlignment" Value="Center"/>
+		<Setter Property="FontFamily" Value="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT"/>
+		<Setter Property="Margin" Value="10,0,10,0"/>
+		<Setter Property="Foreground" Value="White" />
+	</Style>
+	<Style Selector="TextBlock.SelectButtonText">
+		<Setter Property="HorizontalAlignment" Value="Center"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+		<Setter Property="Margin" Value="470,10,0,0"/>
+		<Setter Property="FontWeight" Value="Bold"/>
+	</Style>
+	<Style Selector="StackPanel.SelectButtonStack">
+		<Setter Property="HorizontalAlignment" Value="Center"/>
+		<Setter Property="Orientation" Value="Horizontal"/>
+		<Setter Property="VerticalAlignment" Value="Bottom" />
+		<Setter Property="Margin" Value="0,0,0,7"/>
+	</Style>
+	<Style Selector="Rectangle.SelectButtonRect">
+		<Setter Property="Height" Value="10"/>
+		<Setter Property="Width" Value="10"/>
+		<Setter Property="Fill" Value="Transparent"/>
+		<Setter Property="Margin" Value="5,0,5,0"/>
+	</Style>
+	<Style Selector="Grid.SelectButtonGrid">
+		<Setter Property="HorizontalAlignment" Value="Center"/>
+		<Setter Property="VerticalAlignment" Value="Bottom" />
+		<Setter Property="Margin" Value="0,0,0,7"/>
+	</Style>
+	<Style Selector="Rectangle.SelectButtonGridCol">
+		<Setter Property="Height" Value="2"/>
+		<Setter Property="Width" Value="NaN"/>
+		<Setter Property="Fill" Value="Gray"/>
+		<Setter Property="Margin" Value="5,0,5,0"/>
+	</Style>
+	<Style Selector="Rectangle.SelectButtonRectSel">
+		<Setter Property="Fill" Value="Transparent"/>
+	</Style>
+	<Style Selector="Grid.ExtendMenuBg">
+		<Setter Property="Background" Value="#ee000000" />
+	</Style>
+
+	<Style Selector="Button.DialogHeader">
+		<Setter Property="Width" Value="NaN"/>
+		<Setter Property="HorizontalAlignment" Value="Left"/>
+		<Setter Property="VerticalAlignment" Value="Top"/>
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Button">
+					<Grid>
+<!-- 						<Border Name="btnborder" BorderThickness="4">
+							<Border.BorderBrush>
+								<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+									<GradientStop Color="#88FFFFFF"  Offset="0.5"/>
+									<GradientStop Color="#33FFFFFF" Offset="0.5"/>
+								</LinearGradientBrush>
+							</Border.BorderBrush>
+						</Border>
+						
+						<Grid ClipToBounds="true" Width="{Binding Bounds.Width, ElementName=btntext}" Height="50">
+							<Rectangle Name="aaa" Width="1000" Height="1000">
+								<Rectangle.Fill>
+									<LinearGradientBrush StartPoint="100%,50%" EndPoint="0%,50%">
+										<GradientStop Color="#88FFFFFF"  Offset="0.5"/>
+										<GradientStop Color="#33FFFFFF" Offset="0.5"/>
+									</LinearGradientBrush>
+								</Rectangle.Fill>
+							</Rectangle>
+							<Grid.OpacityMask>
+                                <ImageBrush Stretch="Fill" Source="avares://DuniaModInstaller/FC4MI/Resources/a.png"/>
+							</Grid.OpacityMask>
+						</Grid> -->
+
+						<Grid ClipToBounds="true">
+							<Line StartPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=0}" EndPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=1}" Stroke="#33FFFFFF" StrokeThickness="10" />
+							<Line StartPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=11}" EndPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=22}" Stroke="#33FFFFFF" StrokeThickness="10" />
+							<Line StartPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=2}" EndPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=3}" Stroke="#33FFFFFF" StrokeThickness="10" />
+							<Line StartPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=33}" EndPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=00}" Stroke="#33FFFFFF" StrokeThickness="10" />
+
+							<Line Name="line0" StartPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=0}" EndPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=1}" Stroke="#88FFFFFF" StrokeThickness="10" />
+							<Line Name="line1" StartPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=11}" EndPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=22}" Stroke="#88FFFFFF" StrokeThickness="10" />
+							<Line Name="line2" StartPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=2}" EndPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=3}" Stroke="#88FFFFFF" StrokeThickness="10" />
+							<Line Name="line3" StartPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=33}" EndPoint="{Binding Bounds, ElementName=btntext, Converter={StaticResource AAAConverter}, ConverterParameter=00}" Stroke="#88FFFFFF" StrokeThickness="10" />
+
+							<TextBlock Name="btntext" Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="30"
+                                    Padding="30,10,30,10" FontFamily="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT" FontWeight="Bold">
+								<TextBlock.Foreground>
+									<SolidColorBrush Color="White" />
+								</TextBlock.Foreground>
+							</TextBlock>
+						</Grid>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Style Selector="^[IsVisible=True] Line#line0">
+			<Style.Animations>
+				<Animation Duration="0:0:1.9" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="RenderTransformOrigin" Value="0%,0%" />
+						<Setter Property="ScaleTransform.ScaleX" Value="1" />
+					</KeyFrame>
+					<KeyFrame Cue="40%">
+						<Setter Property="RenderTransformOrigin" Value="0%,0%" />
+						<Setter Property="ScaleTransform.ScaleX" Value="0" />
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="RenderTransformOrigin" Value="100%,0%" />
+						<Setter Property="ScaleTransform.ScaleX" Value="0" />
+					</KeyFrame>
+					<KeyFrame Cue="90%">
+						<Setter Property="RenderTransformOrigin" Value="100%,0%" />
+						<Setter Property="ScaleTransform.ScaleX" Value="1" />
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^[IsVisible=True] Line#line3">
+			<Style.Animations>
+				<Animation Duration="0:0:1.9" IterationCount="INFINITE">
+					<KeyFrame Cue="40%">
+						<Setter Property="RenderTransformOrigin" Value="0%,100%" />
+						<Setter Property="ScaleTransform.ScaleY" Value="1" />
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="RenderTransformOrigin" Value="0%,100%" />
+						<Setter Property="ScaleTransform.ScaleY" Value="0" />
+					</KeyFrame>
+					<KeyFrame Cue="90%">
+						<Setter Property="RenderTransformOrigin" Value="0%,0%" />
+						<Setter Property="ScaleTransform.ScaleY" Value="0" />
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="RenderTransformOrigin" Value="0%,0%" />
+						<Setter Property="ScaleTransform.ScaleY" Value="1" />
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^[IsVisible=True] Line#line2">
+			<Style.Animations>
+				<Animation Duration="0:0:1.9" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="RenderTransformOrigin" Value="0%,0%" />
+						<Setter Property="ScaleTransform.ScaleX" Value="0" />
+					</KeyFrame>
+					<KeyFrame Cue="40%">
+						<Setter Property="RenderTransformOrigin" Value="0%,0%" />
+						<Setter Property="ScaleTransform.ScaleX" Value="1" />
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="RenderTransformOrigin" Value="100%,0%" />
+						<Setter Property="ScaleTransform.ScaleX" Value="1" />
+					</KeyFrame>
+					<KeyFrame Cue="90%">
+						<Setter Property="RenderTransformOrigin" Value="100%,0%" />
+						<Setter Property="ScaleTransform.ScaleX" Value="0" />
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="RenderTransformOrigin" Value="0%,0%" />
+						<Setter Property="ScaleTransform.ScaleX" Value="0" />
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^[IsVisible=True] Line#line1">
+			<Style.Animations>
+				<Animation Duration="0:0:1.9" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="RenderTransformOrigin" Value="0%,100%" />
+						<Setter Property="ScaleTransform.ScaleY" Value="0" />
+					</KeyFrame>
+					<KeyFrame Cue="40%">
+						<Setter Property="RenderTransformOrigin" Value="0%,100%" />
+						<Setter Property="ScaleTransform.ScaleY" Value="0" />
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="RenderTransformOrigin" Value="0%,100%" />
+						<Setter Property="ScaleTransform.ScaleY" Value="1" />
+					</KeyFrame>
+					<KeyFrame Cue="90%">
+						<Setter Property="RenderTransformOrigin" Value="0%,0%" />
+						<Setter Property="ScaleTransform.ScaleY" Value="1" />
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="RenderTransformOrigin" Value="0%,0%" />
+						<Setter Property="ScaleTransform.ScaleY" Value="0" />
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+<!-- 		<Style Selector="^[IsVisible=True] Rectangle#aaa">
+			<Style.Animations>
+				<Animation Duration="0:0:5" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="RotateTransform.Angle" Value="42"/>
+					</KeyFrame>
+					<KeyFrame Cue="10.52%">
+						<Setter Property="RotateTransform.Angle" Value="-42"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="RotateTransform.Angle" Value="-138"/>
+					</KeyFrame>
+					<KeyFrame Cue="60.52%">
+						<Setter Property="RotateTransform.Angle" Value="-222"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="RotateTransform.Angle" Value="-318"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^[IsVisible=True] Border#btnborder">
+			<Style.Animations>
+				<Animation Duration="0:0:3" IterationCount="INFINITE">
+					<KeyFrame Cue="10%">
+						<Setter Property="BorderBrush">
+							<LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%">
+								<GradientStop Color="#88FFFFFF"  Offset="0.5"/>
+								<GradientStop Color="#33FFFFFF" Offset="0.5"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="BorderBrush">
+							<LinearGradientBrush StartPoint="100%,100%" EndPoint="0%,0%">
+								<GradientStop Color="#88FFFFFF"  Offset="0.5"/>
+								<GradientStop Color="#33FFFFFF" Offset="0.5"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+					<KeyFrame Cue="60%">
+						<Setter Property="BorderBrush">
+							<LinearGradientBrush StartPoint="100%,0%" EndPoint="0%,100%">
+								<GradientStop Color="#88FFFFFF"  Offset="0.5"/>
+								<GradientStop Color="#33FFFFFF" Offset="0.5"/>
+							</LinearGradientBrush>
+						</Setter>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style> -->
+	</Style>
+
+	<Style Selector="TextBlock.DialogDesc">
+		<Setter Property="FontSize" Value="21"/>
+		<Setter Property="Foreground" Value="White"/>
+		<Setter Property="TextAlignment" Value="Center"/>
+		<Setter Property="Height" Value="120"/>
+		<Setter Property="FontFamily" Value="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT"/>
+	</Style>
+	<Style Selector="TextBlock.NoPkgs">
+		<Setter Property="FontSize" Value="21"/>
+		<Setter Property="Foreground" Value="White"/>
+		<Setter Property="FontFamily" Value="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT"/>
+		<Setter Property="TextAlignment" Value="Center"/>
+		<Setter Property="HorizontalAlignment" Value="Center"/>
+		<Setter Property="TextWrapping" Value="Wrap"/>
+	</Style>
+	<Style Selector="TextBlock.Header_FCZ">
+		<Setter Property="FontSize" Value="40"/>
+		<Setter Property="Foreground" Value="White"/>
+		<Setter Property="TextAlignment" Value="Center"/>
+		<Setter Property="Height" Value="50"/>
+		<Setter Property="FontWeight" Value="Bold"/>
+		<Setter Property="FontFamily" Value="avares://DuniaModInstaller/Resources/Fonts/FARCEB.ttf#FarCry"/>
+		<Setter Property="Effect">
+			<Setter.Value>
+				<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="1" Direction="315"/>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="TextBlock.VersionText">
+		<Setter Property="FontSize" Value="18"/>
+		<Setter Property="Foreground" Value="White"/>
+		<Setter Property="TextAlignment" Value="Left"/>
+		<Setter Property="FontFamily" Value="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT"/>
+		<Setter Property="Effect">
+			<Setter.Value>
+				<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="1" Direction="315"/>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="Label.Header_line">
+		<Setter Property="Height" Value="35"/>
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="Label">
+					<Grid>
+						<TextBlock Text="{TemplateBinding Content}" FontSize="23" Foreground="White" TextAlignment="Left" Height="35" FontFamily="avares://DuniaModInstaller/Resources/Fonts/TradeGothicLT-Bold.ttf#TradeGothic LT" FontWeight="Black" />
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Setter Property="Effect">
+			<Setter.Value>
+				<DropShadowDirectionEffect ShadowDepth="0" BlurRadius="1" Direction="315"/>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<!--<Style TargetType="globalCt:CircularProgressBar">
+        <Setter Property="Maximum" Value="100"/>
+        <Setter Property="StrokeThickness" Value="3"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="globalCt:CircularProgressBar">
+                    <Canvas Width="100" Height="100">
+                        -->
+	<!--<Ellipse Width="100" Height="100" Stroke="LightGray" StrokeThickness="1"/>-->
+	<!--
+                        <Path Stroke="White" StrokeThickness="{TemplateBinding StrokeThickness}">
+                            <Path.Data>
+                                <PathGeometry>
+                                    <PathFigure x:Name="fig" StartPoint="50,0">
+                                        <ArcSegment RotationAngle="0" SweepDirection="Clockwise"
+                                                        Size="50,50"
+                                                        Point="{Binding Path=Angle, Converter={StaticResource prConverter}, RelativeSource={RelativeSource FindAncestor, AncestorType=ProgressBar}}"
+                                                        IsLargeArc="{Binding Path=Angle, Converter={StaticResource isLargeConverter}, RelativeSource={RelativeSource FindAncestor, AncestorType=ProgressBar}}"
+                                                        >
+                                        </ArcSegment>
+                                    </PathFigure>
+                                </PathGeometry>
+                            </Path.Data>
+                        </Path>
+                    </Canvas>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>-->
+
+	<Style Selector="ContentControl.LoadingPicture1">
+		<Setter Property="Height" Value="90" />
+		<Setter Property="Width" Value="90" />
+
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="ContentControl">
+					<Grid>
+						<Image Name="btnimage1" Source="avares://DuniaModInstaller/FC4MI/Resources/Loading/tx_prayerwheel.png" VerticalAlignment="Center" HorizontalAlignment="Center" RenderTransformOrigin="50%,80%">
+							<Image.RenderTransform>
+								<RotateTransform Angle="-8" />
+							</Image.RenderTransform>
+						</Image>
+						<Image Name="btnimage2" Source="avares://DuniaModInstaller/FC4MI/Resources/Loading/tx_prayerwheelstring.png" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" RenderTransformOrigin="50%,20%">
+							<Image.RenderTransform>
+								<TransformGroup>
+									<RotateTransform Angle="-100" />
+									<TranslateTransform X="5" Y="-5" />
+									<ScaleTransform ScaleX="1" />
+								</TransformGroup>
+							</Image.RenderTransform>
+						</Image>
+						<Ellipse Name="btnimage3" Width="4" Height="4" VerticalAlignment="Center" HorizontalAlignment="Center" RenderTransformOrigin="50%,50%" Fill="Black">
+							<Ellipse.RenderTransform>
+								<TransformGroup>
+									<TranslateTransform X="7" Y="-20" />
+								</TransformGroup>
+							</Ellipse.RenderTransform>
+						</Ellipse>
+						<Ellipse Name="btnimage4" Width="4" Height="4" VerticalAlignment="Center" HorizontalAlignment="Center" RenderTransformOrigin="50%,50%" Fill="Black" Opacity="0">
+							<Ellipse.RenderTransform>
+								<TransformGroup>
+									<TranslateTransform X="-17" Y="-18" />
+								</TransformGroup>
+							</Ellipse.RenderTransform>
+						</Ellipse>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Style Selector="^[IsVisible=True] Image#btnimage1">
+			<Style.Animations>
+				<Animation Duration="0:0:0.4" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+					<KeyFrame Cue="0%">
+						<Setter Property="RotateTransform.Angle" Value="-8"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="RotateTransform.Angle" Value="8"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^[IsVisible=True] Image#btnimage2">
+			<Style.Animations>
+				<Animation Duration="0:0:0.8" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="RotateTransform.Angle" Value="85"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="RotateTransform.Angle" Value="95"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="RotateTransform.Angle" Value="0"/>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="RotateTransform.Angle" Value="-90"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="RotateTransform.Angle" Value="-100"/>
+					</KeyFrame>
+				</Animation>
+				<Animation Duration="0:0:0.8" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="TranslateTransform.X" Value="-30"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="TranslateTransform.X" Value="-15"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="TranslateTransform.X" Value="5"/>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="TranslateTransform.X" Value="12"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="TranslateTransform.X" Value="5"/>
+					</KeyFrame>
+				</Animation>
+				<Animation Duration="0:0:0.8" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="TranslateTransform.Y" Value="0"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="TranslateTransform.Y" Value="-3"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="TranslateTransform.Y" Value="-3"/>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="TranslateTransform.Y" Value="-3"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="TranslateTransform.Y" Value="-5"/>
+					</KeyFrame>
+				</Animation>
+				<Animation Duration="0:0:0.8" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="ScaleTransform.ScaleX" Value="0"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="ScaleTransform.ScaleX" Value="1"/>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="ScaleTransform.ScaleX" Value="1"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="ScaleTransform.ScaleX" Value="0"/>
+					</KeyFrame>
+				</Animation>
+				<Animation Duration="0:0:0.8" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="Margin" Value="0,0,40,0"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="Margin" Value="0,0,0,0"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="Margin" Value="0,0,0,0"/>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="Margin" Value="0,0,5,0"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="Margin" Value="10,0,0,0"/>
+					</KeyFrame>
+				</Animation>
+				<!--<Animation Duration="0:0:0.8" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="ScaleTransform.CenterX" Value="-27"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="ScaleTransform.CenterX" Value="1"/>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="ScaleTransform.CenterX" Value="1"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="ScaleTransform.CenterX" Value="10"/>
+					</KeyFrame>
+				</Animation>-->
+			</Style.Animations>
+		</Style>
+		<Style Selector="^[IsVisible=True] Ellipse#btnimage3">
+			<Style.Animations>
+				<Animation Duration="0:0:0.8" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="TranslateTransform.X" Value="-24"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="TranslateTransform.X" Value="-1"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="TranslateTransform.X" Value="21"/>
+					</KeyFrame>
+					<KeyFrame Cue="50.125%">
+						<Setter Property="TranslateTransform.X" Value="-10"/>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="TranslateTransform.X" Value="-1"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="TranslateTransform.X" Value="7"/>
+					</KeyFrame>
+				</Animation>
+				<Animation Duration="0:0:0.8" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="TranslateTransform.Y" Value="-15"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="TranslateTransform.Y" Value="-15"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="TranslateTransform.Y" Value="-15"/>
+					</KeyFrame>
+					<KeyFrame Cue="50.125%">
+						<Setter Property="TranslateTransform.Y" Value="-18"/>
+					</KeyFrame>
+					<KeyFrame Cue="75%">
+						<Setter Property="TranslateTransform.Y" Value="-16"/>
+					</KeyFrame>
+					<KeyFrame Cue="100%">
+						<Setter Property="TranslateTransform.Y" Value="-18"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+		<Style Selector="^[IsVisible=True] Ellipse#btnimage4">
+			<Style.Animations>
+				<Animation Duration="0:0:0.8" Delay="0:0:0.6" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="TranslateTransform.X" Value="-17"/>
+					</KeyFrame>
+					<KeyFrame Cue="25%">
+						<Setter Property="TranslateTransform.X" Value="-6"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="TranslateTransform.X" Value="14"/>
+					</KeyFrame>
+				</Animation>
+				<Animation Duration="0:0:0.8" Delay="0:0:0.6" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="TranslateTransform.Y" Value="-17"/>
+					</KeyFrame>
+					<KeyFrame Cue="15%">
+						<Setter Property="TranslateTransform.Y" Value="-15"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="TranslateTransform.Y" Value="-18"/>
+					</KeyFrame>
+				</Animation>
+				<Animation Duration="0:0:0.8" Delay="0:0:0.6" IterationCount="INFINITE">
+					<KeyFrame Cue="0%">
+						<Setter Property="Opacity" Value="0"/>
+					</KeyFrame>
+					<KeyFrame Cue="1.25%">
+						<Setter Property="Opacity" Value="1"/>
+					</KeyFrame>
+					<KeyFrame Cue="50%">
+						<Setter Property="Opacity" Value="1"/>
+					</KeyFrame>
+					<KeyFrame Cue="50.125%">
+						<Setter Property="Opacity" Value="0"/>
+					</KeyFrame>
+				</Animation>
+			</Style.Animations>
+		</Style>
+	</Style>
+
+
+
+	<Style Selector="Thumb">
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="{x:Type Thumb}">
+					<Grid>
+						<Rectangle Fill="White">
+						</Rectangle>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="RepeatButton">
+		<Setter Property="Width" Value="5" />
+		<Setter Property="Focusable" Value="False" />
+		<Setter Property="Template">
+			<Setter.Value>
+				<ControlTemplate TargetType="RepeatButton">
+					<Grid Background="Black" Opacity="0.3">
+						<ContentPresenter />
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style Selector="ScrollBar">
+		<Setter Property="MinWidth" Value="{DynamicResource ScrollBarSize}" />
+		<Setter Property="MinHeight" Value="{DynamicResource ScrollBarSize}" />
+
+		<Style Selector="^:vertical">
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Grid x:Name="Root">
+						<Border x:Name="VerticalRoot">
+							<Grid RowDefinitions="0,*,0">
+								<Rectangle x:Name="TrackRect" Grid.RowSpan="3" />
+								<Track Grid.Row="1"
+									   Minimum="{TemplateBinding Minimum}"
+									   Maximum="{TemplateBinding Maximum}"
+									   Value="{TemplateBinding Value, Mode=TwoWay}"
+									   ViewportSize="{TemplateBinding ViewportSize}"
+									   Orientation="{TemplateBinding Orientation}"
+									   IsDirectionReversed="True">
+									<Track.DecreaseButton>
+										<RepeatButton Name="PART_PageUpButton" Width="5" />
+									</Track.DecreaseButton>
+									<Track.IncreaseButton>
+										<RepeatButton Name="PART_PageDownButton" Width="5" />
+									</Track.IncreaseButton>
+									<Thumb
+										   Width="5"
+										   MinHeight="{DynamicResource ScrollBarSize}"
+										   RenderTransform="{DynamicResource VerticalSmallScrollThumbScaleTransform}"
+										   RenderTransformOrigin="100%,50%" />
+								</Track>
+							</Grid>
+						</Border>
+					</Grid>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+
+		<Style Selector="^:horizontal">
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Grid x:Name="Root">
+						<Border x:Name="HorizontalRoot">
+							<Grid ColumnDefinitions="0,*,0">
+								<Rectangle x:Name="TrackRect" Grid.ColumnSpan="3" />
+								<Track Grid.Column="1"
+									   Minimum="{TemplateBinding Minimum}"
+									   Maximum="{TemplateBinding Maximum}"
+									   Value="{TemplateBinding Value, Mode=TwoWay}"
+									   ViewportSize="{TemplateBinding ViewportSize}"
+									   Orientation="{TemplateBinding Orientation}">
+									<Track.DecreaseButton>
+										<RepeatButton Name="PART_PageUpButton" Height="5" />
+									</Track.DecreaseButton>
+									<Track.IncreaseButton>
+										<RepeatButton Name="PART_PageDownButton" Height="5" />
+									</Track.IncreaseButton>
+									<Thumb
+										   Height="5"
+										   MinWidth="{DynamicResource ScrollBarSize}"
+										   RenderTransform="{DynamicResource HorizontalSmallScrollThumbScaleTransform}"
+										   RenderTransformOrigin="50%,100%" />
+								</Track>
+							</Grid>
+						</Border>
+					</Grid>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+	</Style>
+</Styles>

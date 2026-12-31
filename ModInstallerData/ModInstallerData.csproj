@@ -1,0 +1,134 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PackageId>ModInstallerData</PackageId>
+    <Product>Mod Installer Data</Product>
+    <Authors>ArmanIII and RtroActiv</Authors>
+    <Copyright>Copyright © ArmanIII and RtroActiv 2019-2023</Copyright>
+    <Description>Mod Installer Data</Description>
+	  <AssemblyTitle>Mod Installer Data</AssemblyTitle>
+	  <TieredPGO>true</TieredPGO>
+	  <WarningsAsErrors>CS4014</WarningsAsErrors>
+		<NoWarn>CS3001,CS3002,CS3003</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+	  <DefineConstants>$(DefineConstants);NET60;NETSTANDARD;NET50_OR_LATER;</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>..\bin_debug\bin\</OutputPath>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='DebugLinux'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>..\bin_debug\bin\</OutputPath>
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+		<RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+		<DefineConstants>$(DefineConstants);LINUXBUILD;</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'=='Release'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>..\bin\</OutputPath>
+	  <SelfContained>true</SelfContained>
+	  <IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+	  <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+	  <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+	  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+	  <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	  <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+
+	<!--<PropertyGroup Condition="'$(Configuration)'=='ReleaseObfuscate'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin\</OutputPath>
+		<PublishReadyToRun>true</PublishReadyToRun>
+		<SelfContained>true</SelfContained>
+		<IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<DebugType>None</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	</PropertyGroup>-->
+
+	<PropertyGroup Condition="'$(Configuration)'=='ReleaseLinux'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin\</OutputPath>
+		<SelfContained>true</SelfContained>
+		<IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+		<RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+		<DebugType>None</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+		<DefineConstants>$(DefineConstants);LINUXBUILD;</DefineConstants>
+	</PropertyGroup>
+
+	<!--<PropertyGroup Condition="'$(Configuration)'=='ReleaseLinuxW'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin\</OutputPath>
+		<PublishReadyToRun>true</PublishReadyToRun>
+		<SelfContained>true</SelfContained>
+		<IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+		<RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+		<DebugType>None</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+		<DefineConstants>$(DefineConstants);LINUXBUILD;</DefineConstants>
+	</PropertyGroup>-->
+	
+	<ItemGroup>
+		<PackageReference Include="Avalonia.Controls.ItemsRepeater" Version="11.1.5" />
+		<PackageReference Include="Avalonia.Desktop" Version="11.2.7" />
+		<None Update="bink2w64.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<!-- <None Update="discord_game_sdk.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="discord_game_sdk.so">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="discord-rpc.dll">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="libdiscord-rpc.so">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None> -->
+		<!--<EmbeddedResource Include="HtmlRenderer\Core\Utils\ImageError.png" />
+		<EmbeddedResource Include="HtmlRenderer\Core\Utils\ImageLoad.png" />-->
+		<ProjectReference Include="..\ModInstallerDataCore\ModInstallerDataCore.csproj" />
+	</ItemGroup>
+	
+</Project>

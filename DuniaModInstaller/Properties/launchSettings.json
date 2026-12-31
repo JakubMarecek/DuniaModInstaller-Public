@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "FCModInstaller": {
+      "commandName": "Project",
+      "commandLineArgs": "-gamem=fc5 -savesm -fullscreena -exceptionm -exceptionlogfilem=a"
+    }
+  }
+}

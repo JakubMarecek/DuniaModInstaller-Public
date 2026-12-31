@@ -1,0 +1,514 @@
+﻿<!-- 
+ * Far Cry 3 Mod Installer
+ * Copyright (C) 2020  Jakub Mareček (info@jakubmarecek.cz)
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with Mod Installer.  If not, see <https://www.gnu.org/licenses/>.
+ -->
+
+<Window x:Class="FC3ModInstaller.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FC3ModInstaller"
+        xmlns:globalCt="clr-namespace:FCModInstaller"
+        xmlns:wpf1="clr-namespace:TheArtOfDev.HtmlRenderer.Avalonia;assembly=ModInstallerData"
+        xmlns:globalData="using:ModInstallerData"
+        x:CompileBindings="True"
+        mc:Ignorable="d"
+		ExtendClientAreaToDecorationsHint="True"
+		ExtendClientAreaChromeHints="NoChrome"
+		ExtendClientAreaTitleBarHeightHint="-1"
+        Title="Far Cry 3 Mod Installer" Height="900" Width="1600" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded"
+        Icon="farcry3.ico" Name="mainWindow" Closing="MainWindow_Closing" CanResize="True" SizeChanged="mainWindow_SizeChanged" MinHeight="500"
+        Background="Black" Deactivated="MainWindow_Deactivated">
+
+	<Window.Styles>
+		<StyleInclude Source="avares://DuniaModInstaller/FC3MI/Style.axaml" />
+
+		<Style Selector="Grid.FadeInAnim">
+			<Style Selector="^ Ellipse#bg_glow1">
+				<Style.Animations>
+					<Animation Duration="0:0:0.18" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0.3"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Ellipse#bg_glow2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.18" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0.3"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Ellipse#bg_glow3">
+				<Style.Animations>
+					<Animation Duration="0:0:0.18" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0.3"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			
+			<Style Selector="^ Image#bg_anim_1">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.06" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Image#bg_anim_2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.06" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+
+			<Style Selector="^ Image#bg_anim_2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.12" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Image#bg_anim_3">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.12" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+
+			<Style Selector="^ Image#bg_anim_3">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.18" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Image#bg">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.18" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Grid#mainGridD">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.18" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Image#btf1">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.18" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="IsVisible" Value="True"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Image#btf2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.16" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="IsVisible" Value="True"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+
+			<Style Selector="^ Grid#mainGridD">
+				<Style.Animations>
+					<Animation Duration="0:0:0.16" Delay="0:0:0.20" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="62.5%">
+							<Setter Property="Margin" Value="10,10,0,0"/>
+						</KeyFrame>
+						<KeyFrame Cue="75%">
+							<Setter Property="Margin" Value="0,0,0,0"/>
+						</KeyFrame>
+						<KeyFrame Cue="87.5%">
+							<Setter Property="Margin" Value="10,10,0,0"/>
+						</KeyFrame>
+						<KeyFrame Cue="100%">
+							<Setter Property="Margin" Value="0,0,0,0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+		</Style>
+		<Style Selector="Grid.FadeOutAnim">
+			<Style Selector="^ Ellipse#bg_glow1">
+				<Style.Animations>
+					<Animation Duration="0:0:0.1" Delay="0:0:0.16" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Ellipse#bg_glow2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.1" Delay="0:0:0.16" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Ellipse#bg_glow3">
+				<Style.Animations>
+					<Animation Duration="0:0:0.1" Delay="0:0:0.16" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+
+			<Style Selector="^ Image#btf1">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="IsVisible" Value="False"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Image#btf2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="IsVisible" Value="False"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Grid#mainGridD">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+
+			<Style Selector="^ Image#bg">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.06" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Image#bg_anim_3">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.06" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+
+			<Style Selector="^ Image#bg_anim_3">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.12" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Image#bg_anim_2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.12" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+
+			<Style Selector="^ Image#bg_anim_2">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.18" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+			<Style Selector="^ Image#bg_anim_1">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.18" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+
+			<Style Selector="^ Image#bg_anim_1">
+				<Style.Animations>
+					<Animation Duration="0:0:0.01" Delay="0:0:0.24" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+		</Style>
+	</Window.Styles>
+
+	<Viewbox Stretch="Uniform">
+		<Grid Height="900" Width="1600">
+			<Grid DragDrop.AllowDrop="True" Name="mainGrid">
+				<Image Source="avares://DuniaModInstaller/FC3MI/Resources/Backgrounds/tx_mainmenu_fc3.jpg" Name="backgroundImage" VerticalAlignment="Top" HorizontalAlignment="Left" Height="900" Width="1600" />
+
+				<Image Source="{Binding Bitmap, DataType={x:Type globalData:SnowViewModel}}}" Stretch="Fill" Name="snow" />
+
+				<Image Source="avares://DuniaModInstaller/FC3MI/Resources/Textures/tx_mainmenu_intaglio_bg_fc3.png" Opacity="0.8" VerticalAlignment="Top" HorizontalAlignment="Left" Height="840" Width="1600" Stretch="Fill" />
+
+				<Image Source="avares://DuniaModInstaller/FC3MI/Resources/Textures/tx_vert_fc3.png" IsHitTestVisible="False" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="485,0,0,0" />
+				<Border BorderThickness="1" BorderBrush="Black" Height="900" Width="1600" />
+				<Image Source="avares://DuniaModInstaller/FC3MI/Resources/Loading/tx_savingbutter.png" Stretch="Uniform" Margin="30,15,0,0" Height="60" Width="60" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+				<TextBlock Classes="Header_FCZ" Text="far cry 3   mod installer" Margin="220,10,200,0" VerticalAlignment="Top" Name="langEntryHeader" PointerPressed="Window_MouseDown" PointerReleased="Window_MouseUp" />
+				<TextBlock Classes="VersionText" Text="Developer version" Margin="100,35,1000,0" VerticalAlignment="Top" Name="versionText" />
+
+				<wpf1:HtmlPanel Name="packageDescription" Margin="0,90,27,0" RenderOptions.BitmapInterpolationMode="HighQuality" VerticalAlignment="Top" HorizontalAlignment="Right" Height="480" Width="945" Background="Transparent" />
+
+				<Grid IsVisible="false" x:Name="firstRunControls">
+					<Button Classes="ControlButton" Content="X" Name="closeFRButton" Margin="0,20,30,0" Click="Button_exit_Click" />
+
+					<Label Classes="Header_line_2" Content="Select language" Margin="33,100,680,0" VerticalAlignment="Top" />
+					<ScrollViewer Margin="26,150,0,85" HorizontalAlignment="Left" Width="570">
+						<ItemsControl x:Name="fric_langs">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" Click="Button_fric_langs_Click" PointerEntered="fric_langs_Button_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+					<Label Classes="Header_line_2" Content="Description" Margin="630,100,33,0" VerticalAlignment="Top" />
+
+					<Label Classes="Header_line_2" Content="Select settings file" Margin="630,420,33,0" VerticalAlignment="Top" Name="fi_settings_header" />
+					<ScrollViewer Margin="0,470,27,85" HorizontalAlignment="Right" Width="945">
+						<ItemsControl x:Name="fric_settings">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" Click="Button_fric_settings_Click" PointerEntered="fric_Button_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+					<Grid Margin="10,850,10,0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+
+						<globalCt:NavButton Grid.Column="0" Classes="NavButton" Name="button_fi_continue" Click="Button_fi_continue_Click">CONTINUE</globalCt:NavButton>
+					</Grid>
+				</Grid>
+
+				<Grid IsVisible="False" x:Name="mainControls">
+					<Grid IsVisible="False" x:Name="mainControlsMain">
+						<Button Classes="ControlButtonUpd" Content="u" Name="UpdateButton" Margin="0,20,180,0" IsVisible="false" Click="UpdatesButton_Click" Tag="button_updates"  PointerEntered="Button_editor_MouseEnter" />
+						<Button Classes="ControlButton" Content="&lt;" Name="expandButton" Margin="0,20,130,0" Click="expandButton_Click" Tag="button_expand"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+						<Button Classes="ControlButton" Content="_" Name="minimizeButton" Margin="0,20,80,0" Click="MinimizeButton_Click" />
+						<Button Classes="ControlButton" Content="X" Name="closeButton" Margin="0,20,30,0" Click="Button_exit_Click" />
+						<globalCt:MITextBox Classes="TextBox" Margin="30,90,0,0" Name="search_input" Tag="Search packages..." TextChanged="Search_input_TextChanged" PointerEntered="Search_input_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+
+						<Grid Classes="ExtendMenuBg" Margin="0,15,175,0" Height="55" Width="305" HorizontalAlignment="Right" VerticalAlignment="Top" Name="ExpandMenu" IsVisible="false">
+							<Button Classes="ControlButton" Content="D" Name="ClearButton" Margin="0,5,255,0" Click="Button_clear_Click" Tag="button_clear"   PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="I" Name="InstalledButton" Margin="0,5,205,0" Click="InstalledButton_Click" Tag="button_installed"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="T" Name="PresetButton" Margin="0,5,155,0" Click="PresetButton_Click" Tag="button_preset"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="S" Name="SavesButton" Margin="0,5,105,0" Click="SavesButton_Click" Tag="button_saves"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="P" Name="PatchButton" Margin="0,5,55,0" Click="PatchButton_Click" Tag="button_patch"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="?" Name="wikiButton" Margin="0,5,5,0" Click="WikiButton_Click" Tag="button_wiki"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+						</Grid>
+
+						<Grid Margin="10,850,10,0">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="*" />
+							</Grid.ColumnDefinitions>
+
+							<globalCt:NavButton Grid.Column="0" Classes="NavButton" Tag="button_pack" Name="button_pack" HorizontalAlignment="Left" Click="Button_pack_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave">INSTALL</globalCt:NavButton>
+							<globalCt:NavButton Grid.Column="0" Classes="NavButton" Tag="button_conflicting" Name="button_conflicting" HorizontalAlignment="Left" Click="button_conflicting_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" IsVisible="false">TOGGLE CONFLICTS</globalCt:NavButton>
+							<globalCt:NavButton Grid.Column="2" Classes="NavButton" Tag="button_restore" Name="button_restore" HorizontalAlignment="Center" Click="Button_restore_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" >RESTORE PATCH</globalCt:NavButton>
+							<globalCt:NavButton Grid.Column="3" Classes="NavButton" Tag="button_scripts" Name="button_scripts" HorizontalAlignment="Center" Click="button_scripts_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" >SCRIPTS</globalCt:NavButton>
+							<globalCt:NavButton Grid.Column="4" Classes="NavButton" Tag="button_run" Name="button_run" Click="Button_run_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" >RUN THE GAME</globalCt:NavButton>
+						</Grid>
+					</Grid>
+
+					<Grid IsVisible="false" x:Name="mainControlsInstalledPkgs">
+						<Button Classes="ControlButton" Content="X" Name="button_ipclose" Margin="0,20,30,0" Click="button_ipclose_Click" />
+
+						<Grid Margin="10,850,10,0">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*" />
+							</Grid.ColumnDefinitions>
+
+							<globalCt:NavButton Grid.Column="0" Classes="NavButton" Name="button_ip_apply" HorizontalAlignment="Left" Click="button_ip_apply_Click">SELECT IN MOD INSTALLER</globalCt:NavButton>
+						</Grid>
+					</Grid>
+
+					<Label Classes="Header_line_2" Content="Package options" Margin="630,575,27,0" VerticalAlignment="Top" Name="packageOptionHeader" />
+
+					<ScrollViewer Margin="0,620,27,0" VerticalAlignment="Top" HorizontalAlignment="Right" Width="945" Height="200" Name="packageOptionScrollView">
+						<StackPanel Orientation="Vertical" Name="internalOptionsList">
+						</StackPanel>
+					</ScrollViewer>
+
+					<ScrollViewer Margin="26,140,0,85" HorizontalAlignment="Left" Width="570">
+						<ItemsControl x:Name="ic">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" Click="Button_Click" PointerPressed="Button_MouseDoubleClick" PointerEntered="Button_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+					<Grid Name="noPkgsText" Margin="26,140,0,85" HorizontalAlignment="Left" Width="570" VerticalAlignment="Top" IsVisible="False">
+						<TextBlock Classes="NoPkgs" Name="noPkgsTextC1" Margin="20,100,20,0" Cursor="Hand" PointerReleased="noPkgsText_Click" />
+						<TextBlock Classes="NoPkgs" Name="noPkgsTextC2" Margin="20,250,20,0" />
+					</Grid>
+				</Grid>
+
+				<Grid IsVisible="false" x:Name="scriptsControls">
+					<Button Classes="ControlButton" Content="X" Name="button_scrclose" Margin="0,20,30,0" Click="button_scrclose_Click" />
+					<globalCt:MITextBox Classes="TextBox" Margin="30,90,0,0" Name="script_search_input" Tag="Search packages..." TextChanged="script_search_input_TextChanged" PointerEntered="Search_input_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+				</Grid>
+
+				<Grid IsVisible="false" x:Name="wikiControls">
+					<Button Classes="ControlButton" Content="X" Name="button_wclose" Margin="0,20,30,0" Click="Button_wclose_Click" />
+
+					<ScrollViewer Margin="26,100,0,85" HorizontalAlignment="Left" Width="570">
+						<ItemsControl x:Name="wic">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" PointerEntered="wButton_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+				</Grid>
+
+				<Grid IsVisible="false" x:Name="savesControls">
+					<Button Classes="ControlButton" Content="X" Name="closeButton2" Margin="0,20,30,0" Click="Button_sexit_Click" />
+					<Button Classes="ControlButton" Content="P" Name="profilePath" Margin="0,20,80,0" Click="ProfilePath_Click" PointerEntered="ProfilePath_MouseEnter" PointerExited="ProfilePath_MouseLeave" />
+
+					<ScrollViewer Margin="26,100,0,90" HorizontalAlignment="Left" Width="570">
+						<ItemsControl x:Name="savesList">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" Click="sButton_Click" PointerEntered="sButton_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+					<!--<Label Classes="Header_line_2}" Content="Profile path" Margin="30,730,720,0" VerticalAlignment="Top" Name="langEntryProfile" />
+                <Button Classes="SelectButton}" Name="profilePath" Content="__path__" Margin="30,770,0,0" Click="ProfilePath_Click" Tag="Select your profile path..." MouseEnter="ProfilePath_MouseEnter" MouseLeave="ProfilePath_MouseLeave"/>-->
+
+					<Label Classes="Header_line_2" Content="Last selected slot" Margin="630,730,27,0" VerticalAlignment="Top" Name="langEntryLastSave" />
+					<TextBlock Classes="SavesLastSave" Margin="630,780,27,0" VerticalAlignment="Top" Text="__last_save__" Name="lastSave" />
+
+					<Grid Margin="10,850,10,0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+
+						<globalCt:NavButton Grid.Column="0" Classes="NavButton" HorizontalAlignment="Left" Tag="button_sadd" Name="button_sadd" Click="Button_sadd_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave">ADD CURRENT SAVE</globalCt:NavButton>
+						<globalCt:NavButton Grid.Column="1" Classes="NavButton" HorizontalAlignment="Left" Tag="button_sdel" Name="button_sdel" Click="Button_sdel_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave">DELETE SELECTED</globalCt:NavButton>
+						<globalCt:NavButton Grid.Column="2" Classes="NavButton" HorizontalAlignment="Left" Tag="button_sren" x:Name="button_sren" Click="Button_sren_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave">RENAME SELECTED</globalCt:NavButton>
+						<globalCt:NavButton Grid.Column="3" Classes="NavButton" Tag="button_run" Name="button_run2" Click="Button_run_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave">RUN THE GAME</globalCt:NavButton>
+					</Grid>
+				</Grid>
+
+				<Grid Background="#BB000000" Margin="0,0,0,0" Name="headerPictureViewerBg" PointerReleased="HeaderPictureViewerBg_MouseUp" IsVisible="false" />
+				<TextBlock Classes="Header_FCZ" Text="Drop the file here to install the package" Margin="100,350,100,0" Height="200" VerticalAlignment="Top" Name="packageInstallText" IsVisible="false" />
+				<Image Stretch="Fill" Margin="100,100,100,100" Name="headerPictureViewer" IsVisible="false" PointerReleased="HeaderPictureViewerBg_MouseUp">
+					<Image.OpacityMask>
+						<ImageBrush Source="avares://DuniaModInstaller/FC3MI/Resources/Textures/viewer_mask.png" />
+					</Image.OpacityMask>
+				</Image>
+			</Grid>
+			<Grid Name="animGrid" IsVisible="false">
+				<Grid Background="#BB000000" Height="900" Width="1600">
+					<Grid Height="850" Width="1310" Name="dialog">
+						<Ellipse Width="800" Height="900" Classes="DialogBackground" Name="bg_glow1" Opacity="0" Margin="-600,0,0,0" />
+						<Ellipse Width="1000" Height="900" Classes="DialogBackground" Name="bg_glow2" Opacity="0" />
+						<Ellipse Width="800" Height="900" Classes="DialogBackground" Name="bg_glow3" Opacity="0" Margin="600,0,0,0" />
+
+						<Image Name="bg_anim_1" Source="avares://DuniaModInstaller/FC3MI/Resources/Textures/tx_dialog_a1.png" VerticalAlignment="Top" HorizontalAlignment="Left" Width="1310" Margin="0,270,0,0" />
+						<Image Name="bg_anim_2" Source="avares://DuniaModInstaller/FC3MI/Resources/Textures/tx_dialog_a2.png" Opacity="0" VerticalAlignment="Top" HorizontalAlignment="Left" Width="1310" Margin="0,270,0,0" />
+						<Image Name="bg_anim_3" Source="avares://DuniaModInstaller/FC3MI/Resources/Textures/tx_dialog_a3.png" Opacity="0" VerticalAlignment="Top" HorizontalAlignment="Left" Width="1310" Margin="0,270,0,0" />
+						<Image Name="bg" Source="avares://DuniaModInstaller/FC3MI/Resources/Textures/tx_dialog.png" Opacity="0" VerticalAlignment="Top" HorizontalAlignment="Left" Width="1310" Margin="0,270,0,0" />
+						<Image Name="btf1" Source="avares://DuniaModInstaller/FC3MI/Resources/Textures/tx_popup_butterfly.png" IsVisible="false" Classes="DialogButterfly" Margin="470,300,0,0" />
+						<Image Name="btf2" Source="avares://DuniaModInstaller/FC3MI/Resources/Textures/tx_popup_butterfly.png" IsVisible="false" Classes="DialogButterfly DialogButterflyRev" Margin="670,300,0,0" />
+
+						<Grid Height="350" Width="1310" Opacity="0" Name="mainGridD">
+							<TextBlock Classes="DialogHeader" Name="dialog_header" Text="SOME HEADER" Margin="30,70,670,0" TextWrapping="Wrap" />
+							<TextBlock Classes="DialogDesc" Name="dialog_desc" Text="Smaller description" Margin="690,100,30,90" Height="NaN" TextWrapping="Wrap" />
+							<TextBox Classes="DialogTextBox" Margin="690,210,0,0" Name="dialog_input" />
+							<globalCt:NavButton Classes="DialogButton" Margin="690,260,0,0" Name="button_ok" Click="button_ok_Click">Button OK</globalCt:NavButton>
+							<globalCt:NavButton Classes="DialogButton" Margin="880,260,0,0" Name="button_nok" Click="button_nok_Click">Button NOK</globalCt:NavButton>
+							<globalCt:NavButton Classes="DialogButton" Margin="1080,260,0,0" Name="button_cancel" Click="button_cancel_Click" IsVisible="false">Button cancel</globalCt:NavButton>
+							<Ellipse Classes="LoadingBackground" Name="loadingBG" Margin="690,154,0,0" HorizontalAlignment="Left" IsVisible="false" />
+							<ContentControl Classes="LoadingPicture1" Name="loadingPic1" Margin="680,180,0,0" IsVisible="false" />
+							<ContentControl Classes="LoadingPicture2" Name="loadingPic2" Margin="703,205,0,0" IsVisible="false" />
+							<ContentControl Classes="LoadingPicture3" Name="loadingPic3" Margin="695,198,0,0" IsVisible="false" />
+							<Path Width="120" Height="120" Margin="690,190,0,0" Stroke="White" StrokeThickness="3" x:Name="progressBar" IsVisible="false" VerticalAlignment="Top" HorizontalAlignment="Left" />
+						</Grid>
+					</Grid>
+				</Grid>
+			</Grid>
+		</Grid>
+	</Viewbox>
+</Window>

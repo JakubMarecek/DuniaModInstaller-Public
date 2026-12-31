@@ -1,0 +1,540 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+      <OutputType>WinExe</OutputType>
+      <TargetFramework>net9.0</TargetFramework>
+      <Nullable>enable</Nullable>
+	  <ApplicationIcon>dmi.ico</ApplicationIcon>
+	  <Copyright>Copyright © ArmanIII, AOY, RtroActiv 2019-2023</Copyright>
+	  <Company>ArmanIII, AOY, RtroActiv</Company>
+	  <Product>Dunia Mod Installer</Product>
+	  <PackageId>DuniaModInstaller</PackageId>
+	  <Authors>ArmanIII, AOY, RtroActiv</Authors>
+	  <Description>Dunia Mod Installer</Description>
+	  <AssemblyTitle>Dunia Mod Installer</AssemblyTitle>
+	  <TieredPGO>true</TieredPGO>
+	  <AvaloniaVersion>11.0.0</AvaloniaVersion>
+	  <WarningsAsErrors>CS4014</WarningsAsErrors>
+		<NoWarn>CS3001,CS3002,CS3003</NoWarn>
+  </PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin_debug\bin\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='DebugLinux'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin_debug\bin\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+		<RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+		<DefineConstants>$(DefineConstants);LINUXBUILD;</DefineConstants>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Release'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin\</OutputPath>
+		<SelfContained>true</SelfContained>
+		<IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<DebugType>None</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+		<PublishAot>true</PublishAot>
+
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	</PropertyGroup>
+
+	<!--<PropertyGroup Condition="'$(Configuration)'=='ReleaseObfuscate'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin\</OutputPath>
+		<PublishReadyToRun>false</PublishReadyToRun>
+		<PublishSingleFile>true</PublishSingleFile>
+		<SelfContained>true</SelfContained>
+		<IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<DebugType>None</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+		--><!--<PublishAot>true</PublishAot>--><!--
+
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	</PropertyGroup>-->
+
+	<PropertyGroup Condition="'$(Configuration)'=='ReleaseLinux'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin\</OutputPath>
+		<SelfContained>true</SelfContained>
+		<IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+		<RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+		<DebugType>None</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+		<PublishAot>true</PublishAot>
+
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+		<DefineConstants>$(DefineConstants);LINUXBUILD;</DefineConstants>
+	</PropertyGroup>
+
+	<!--<PropertyGroup Condition="'$(Configuration)'=='ReleaseLinuxW'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin\</OutputPath>
+		<PublishReadyToRun>false</PublishReadyToRun>
+		<PublishSingleFile>true</PublishSingleFile>
+		<SelfContained>true</SelfContained>
+		<IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+		<RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+		<DebugType>None</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+		<DefineConstants>$(DefineConstants);LINUXBUILD;</DefineConstants>
+	</PropertyGroup>-->
+
+	<!--<Target Name="PostBuild" AfterTargets="AfterCompile" Condition="$(ConfigurationName) == ReleaseObfuscate">
+		<Exec Command="&quot;$(Obfuscar)&quot; .\obfuscar.xml" />
+		<Exec Command="&quot;..\..\FCModdingCertificate\signtool.exe&quot; sign /fd sha256 /td sha256 /v /f &quot;..\..\FCModdingCertificate\JakubMarecekSPC.pfx&quot; /p mWHVex0GNQo9K9dzVrO5BL5AEThqXI /tr http://timestamp.digicert.com &quot;..\bin\Obfuscated\DuniaModInstaller.dll&quot;" />
+
+		<Exec Command="&quot;..\..\FCModdingCertificate\signtool.exe&quot; sign /fd sha256 /td sha256 /v /f &quot;..\..\FCModdingCertificate\JakubMarecekSPC.pfx&quot; /p mWHVex0GNQo9K9dzVrO5BL5AEThqXI /tr http://timestamp.digicert.com &quot;..\bin\Obfuscated\ModInstallerData.dll&quot;" />
+
+		<Exec Command="&quot;..\..\FCModdingCertificate\signtool.exe&quot; sign /fd sha256 /td sha256 /v /f &quot;..\..\FCModdingCertificate\JakubMarecekSPC.pfx&quot; /p mWHVex0GNQo9K9dzVrO5BL5AEThqXI /tr http://timestamp.digicert.com &quot;..\bin\Obfuscated\ModInstallerDataCore.dll&quot;" />
+
+		<Exec Command="copy &quot;..\bin\Obfuscated\DuniaModInstaller.dll&quot; &quot;..\DuniaModInstaller\obj\ReleaseObfuscate\DuniaModInstaller.dll&quot;" />
+		<Exec Command="copy &quot;..\bin\Obfuscated\ModInstallerData.dll&quot; &quot;..\bin\ModInstallerData.dll&quot;" />
+		<Exec Command="copy &quot;..\bin\Obfuscated\ModInstallerDataCore.dll&quot; &quot;..\bin\ModInstallerDataCore.dll&quot;" />
+	</Target>-->
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia.Controls.ItemsRepeater" Version="11.1.5" />
+		<PackageReference Include="Avalonia.Desktop" Version="11.2.7" />
+		<PackageReference Include="Avalonia.Diagnostics" Version="11.2.7" />
+		<PackageReference Include="Avalonia.Themes.Simple" Version="11.2.7" />
+		<PackageReference Include="Obfuscar" Version="2.2.47">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<ProjectReference Include="..\ModInstallerData\ModInstallerData.csproj" />
+		<ProjectReference Include="..\..\UILibrary\UILibrary.csproj" />
+		<AvaloniaResource Include="fcmi.ico" />
+		<AvaloniaResource Include="fcsm.ico" />
+		<AvaloniaResource Include="Resources\Textures\bg_fc6.jpg" />
+		<AvaloniaResource Include="Resources\Textures\logo_fc6.png" />
+		<AvaloniaResource Include="Resources\Textures\bg_fcnd.jpg" />
+		<AvaloniaResource Include="Resources\Textures\logo_fcnd.png" />
+		<AvaloniaResource Include="Resources\Textures\bg_fc5.jpg" />
+		<AvaloniaResource Include="Resources\Textures\logo_fc5.png" />
+		<AvaloniaResource Include="Resources\Textures\bg_fcp.jpg" />
+		<AvaloniaResource Include="Resources\Textures\logo_fcp.png" />
+		<AvaloniaResource Include="Resources\Textures\bg_fc4.jpg" />
+		<AvaloniaResource Include="Resources\Textures\logo_fc4.png" />
+		<AvaloniaResource Include="Resources\Textures\bg_fc3bd.jpg" />
+		<AvaloniaResource Include="Resources\Textures\logo_fc3bd.png" />
+		<AvaloniaResource Include="Resources\Textures\bg_fc3.jpg" />
+		<AvaloniaResource Include="Resources\Textures\logo_fc3.png" />
+		<AvaloniaResource Include="Resources\Textures\bg_fc2.jpg" />
+		<AvaloniaResource Include="Resources\Textures\logo_fc2.png" />
+		<AvaloniaResource Include="Resources\Fonts\FC-Bold.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\FC-Regular.ttf" />
+		<!--<AvaloniaResource Include="Resources\Fonts\OpenSans-Bold.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\OpenSans-Regular.ttf" />-->
+		<AvaloniaResource Include="Resources\Fonts\FCT-Common.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\FCT-Titling.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\DINNextW1G-Regular.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\FCZTitle.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\NanumBrushScript-Regular.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\TradeGothicLT-Bold.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\FARCEB.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\fc3.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\DogtownTypewriter.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\PunkTypewriter.otf" />
+		<AvaloniaResource Include="Resources\Fonts\URANIACZECH.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\Nunito-Bold.ttf" />
+		<AvaloniaResource Include="Resources\Fonts\Nunito-Regular.ttf" />
+
+		<AvaloniaResource Include="FC6MI\Resources\Textures\tx_picture_outer_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\viewer_mask.png" />
+		<AvaloniaResource Include="FC6MI\farcry6.ico" />
+		<AvaloniaResource Include="FC6MI\Resources\Backgrounds\tx_mainmenu_fc6.jpg" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_17_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_17_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_19_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_19_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_1_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_1_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_20_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_20_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_211_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_211_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_25_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_25_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_28_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_28_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_30_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_30_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_33_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_33_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_46_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_46_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_49_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_49_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_57_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Keybindings\tx_key_57_m_fc6.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Loading\tx_loading_spinner01.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Loading\tx_loading_spinner02.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Loading\tx_loading_spinner03.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\ico_completed.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\ico_disabled.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\logo_fc6_firecrest_solaryellow.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\tx_arrow_01.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\tx_icon_common_arrow.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\tx_msg_bottomline.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\tx_msg_topline.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\tx_msg_warningicon.png" />
+		<AvaloniaResource Include="FC6MI\Resources\Textures\tx_subheaderbg_dlc.png" />
+		<AvaloniaResource Include="FC6MI\Style.axaml" />
+
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_25.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_canyon_c2.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_canyon_h2.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_ch01.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_ch02.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_ch03.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_coast_c2.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_coast_c7.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_end.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_homebase_03.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_swamp_c2.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_swamp_c7.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_swamp_h2.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd_train.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\tx_picture_outer_nd.png" />
+		<AvaloniaResource Include="FCNDMI\farcrynewdawn.ico" />
+		<AvaloniaResource Include="FCNDMI\Resources\Backgrounds\tx_mainmenu_fcnd.jpg" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_17_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_19_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_1_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_20_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_211_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_25_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_28_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_30_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_33_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Keybindings\tx_key_46_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Loading\9C9F970F75E09202.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Loading\D3BC9DA9BE28BEB3.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\246EB11DDF92D2FB.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\3346148D873E7439.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\BE32EA46D11EF205.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\DF95C3318627B9EF.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\ico_completed.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\ico_disabled.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\list_header.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\tx_arrow_01.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\tx_mainmenu_intaglio_bg_nd.png" />
+		<AvaloniaResource Include="FCNDMI\Resources\Textures\viewer_mask.png" />
+		<AvaloniaResource Include="FCNDMI\Style.axaml" />
+
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_bliss.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_dlcm.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_dlcm_2.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_dlcv.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_dlcv_2.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_dlcz.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_faith.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_jacob.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_john.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_prison.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_spreadeagle.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_trippy.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_vetcenter.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5_wolfsden.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_picture_outer.png" />
+		<AvaloniaResource Include="FC5MI\farcry5.ico" />
+		<AvaloniaResource Include="FC5MI\Resources\Backgrounds\tx_mainmenu_fc5.jpg" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_1.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_17.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_19.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_20.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_211.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_25.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_28.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_30.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_33.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Keybindings\tx_key_46.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\cultlogo1.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\cultlogo2.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0014.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0015.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0016.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0026.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0031.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0032.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0033.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0034.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0035.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0036.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0037.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0038.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0039.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0040.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0041.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0042.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0043.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0044.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0045.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0046.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0047.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0048.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0049.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0050.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0051.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0052.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0053.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0054.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0055.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0056.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0057.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0058.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0059.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0060.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0061.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0062.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0063.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0064.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0065.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0067.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0068.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0073.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0074.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0075.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0084.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0085.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0086.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0087.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0088.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0089.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0090.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0091.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter0092.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\lighter_empty.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_01.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_02.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_03.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_04.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_05.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_06.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_07.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_08.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_09.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_10.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_11.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_12.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_13.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_14.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_15.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_16.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_17.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_18.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_19.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_20.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_21.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_22.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\loadingicon_23.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Loading\tx_lighterbody.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\ico_completed.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\ico_disabled.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_arrow_01.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_arrow_bg.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_center_line.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_dialogbutton_1.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_header_line.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_intstamp_small_01.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_intstamp_small_02.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_intstamp_small_03.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_intstamp_small_05.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_inventory_line_1.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_mainmenu_header_1.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_mainmenu_intaglio_bg.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_mainmenu_selector_3.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\tx_top_line.png" />
+		<AvaloniaResource Include="FC5MI\Resources\Textures\viewer_mask.png" />
+		<AvaloniaResource Include="FC5MI\Style.axaml" />
+
+		<AvaloniaResource Include="FCPMI\farcryprimal.ico" />
+		<AvaloniaResource Include="FCPMI\Resources\Backgrounds\tx_mainmenu_fcp.jpg" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_17_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_19_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_1_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_20_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_211_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_25_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_28_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_30_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_33_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Keybindings\tx_key_46_fcp.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0155.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0156.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0160.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0163.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0166.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0167.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0169.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0172.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0173.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0176.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0177.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0181.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0182.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0186.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0191.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0195.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0197.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0199.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0313.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0317.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\0321.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\fire_1.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\fire_2.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\fire_3.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\fire_4.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\lighter_empty.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\silex_part01.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\silex_part02.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\silex_part03.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\silex_part04.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\tx_fire_03.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Loading\tx_fire_18.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\arrow.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\bg_nomad_nrm_a.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\bg_nomad_nrm_p.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\ico_completed.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\ico_disabled.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\menulegend_left.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\menulegend_middle.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\menulegend_right.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\primal_icon.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_arrow_01.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_bottomline.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_chapterbg01.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_mainmenu_intaglio_bg_p.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_new_save.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_picture_outer_p.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_placeholder_mis_010.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_placeholder_mis_020.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_placeholder_mis_030.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_placeholder_mis_040.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_placeholder_mis_050.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\tx_top_line_p.png" />
+		<AvaloniaResource Include="FCPMI\Resources\Textures\viewer_mask.png" />
+		<AvaloniaResource Include="FCPMI\Style.axaml" />
+
+		<AvaloniaResource Include="FC4MI\Resources\Backgrounds\tx_mainmenu_fc4_dlc30.jpg" />
+		<AvaloniaResource Include="FC4MI\Resources\Backgrounds\tx_mainmenu_fc4_dlc90.jpg" />
+		<AvaloniaResource Include="FC4MI\Resources\Backgrounds\tx_mainmenu_fc4_explore.jpg" />
+		<AvaloniaResource Include="FC4MI\Resources\Textures\tx_picture_outer_fc4.png" />
+		<AvaloniaResource Include="FC4MI\farcry4.ico" />
+		<AvaloniaResource Include="FC4MI\Resources\Backgrounds\tx_mainmenu_fc4.jpg" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_17_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_19_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_1_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_20_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_211_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_25_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_28_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_30_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_33_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Keybindings\tx_key_46_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Loading\tx_prayerwheel.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Loading\tx_prayerwheelstring.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Textures\arrow.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Textures\Golden_Path_logo.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Textures\ico_completed.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Textures\ico_disabled.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Textures\list_header_fc4.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Textures\pc_mm_line.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Textures\tx_arrow_01.png" />
+		<AvaloniaResource Include="FC4MI\Resources\Textures\tx_script_loading.png" />
+		<AvaloniaResource Include="FC4MI\Resources\a.png" />
+		<AvaloniaResource Include="FC4MI\Style.axaml" />
+		
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_picture_outer_fc3.png" />
+		<AvaloniaResource Include="FC3MI\farcry3.ico" />
+		<AvaloniaResource Include="FC3MI\Resources\Backgrounds\tx_mainmenu_fc3.jpg" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_a2000.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_gm94.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_ksv.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_mp5.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_savingbutter.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_savingbutter_m0.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_savingbutter_m1.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_savingbutter_m2.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_savingbutter_m3.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_savingbutter_m4.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_sharkicon1.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Loading\tx_vz61.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\mask.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\mpcooplobbyreadyno.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\mpcooplobbyreadyyes.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_arrow_01.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_arrow_fc3.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_btn_bgdark.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_btn_control.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_dialog.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_dialog_a1.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_dialog_a2.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_dialog_a3.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_list_row.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_list_row_d.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_mainmenu_intaglio_bg_fc3.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_popup_butterfly.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\tx_vert_fc3.png" />
+		<AvaloniaResource Include="FC3MI\Resources\Textures\viewer_mask.png" />
+		<AvaloniaResource Include="FC3MI\Style.axaml" />
+
+		<AvaloniaResource Include="FC2MI\farcry2.ico" />
+		<AvaloniaResource Include="FC2MI\Resources\Backgrounds\clouds.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Backgrounds\frame_color_scratch.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Loading\loading_symbol.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\brush_stroke.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\brush_stroke_.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\ctbtnbg.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\halftone_title_bar.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\ico_completed.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\ico_disabled.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\logo_new_01.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\notebook.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\paperclip.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\pc_arrow.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\postit.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\red_line.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\red_line_green.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\red_line_red.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\scotchtape.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\slider_arrow.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\slider_knob.png" />
+		<AvaloniaResource Include="FC2MI\Resources\Textures\viewer_mask.png" />
+		<AvaloniaResource Include="FC2MI\Style.axaml" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net9.0</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<Copyright>Copyright © ArmanIII, AOY, RtroActiv 2019-2023</Copyright>
+		<Company>ArmanIII, AOY, RtroActiv</Company>
+		<Product>Dunia Mod Installer CMD</Product>
+		<PackageId>DuniaModInstallerCMD</PackageId>
+		<Authors>ArmanIII, AOY, RtroActiv</Authors>
+		<Description>Dunia Mod Installer CMD</Description>
+		<AssemblyTitle>Dunia Mod Installer CMD</AssemblyTitle>
+		<TieredPGO>true</TieredPGO>
+</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin_debug\bin\</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Release'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin\</OutputPath>
+		<SelfContained>true</SelfContained>
+		<IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<DebugType>None</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+		<PublishAot>true</PublishAot>
+
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='ReleaseLinux'">
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputPath>..\bin\</OutputPath>
+		<SelfContained>true</SelfContained>
+		<IncludeAllContentForSelfExtract>false</IncludeAllContentForSelfExtract>
+		<RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+		<DebugType>None</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+		<PublishAot>true</PublishAot>
+
+		<SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+		<DefineConstants>$(DefineConstants);LINUXBUILD;</DefineConstants>
+	</PropertyGroup>
+	
+	<ItemGroup>
+	  <ProjectReference Include="..\ModInstallerDataCore\ModInstallerDataCore.csproj" />
+	</ItemGroup>
+
+	<!--<Target Name="PostBuild" AfterTargets="AfterCompile" Condition="$(ConfigurationName) == Release">
+		<Exec Command="&quot;$(Obfuscar)&quot; .\obfuscar.xml" />
+		<Exec Command="&quot;..\..\FCModdingCertificate\signtool.exe&quot; sign /fd sha256 /td sha256 /v /f &quot;..\..\FCModdingCertificate\JakubMarecekSPC.pfx&quot; /p mWHVex0GNQo9K9dzVrO5BL5AEThqXI /tr http://timestamp.digicert.com &quot;..\bin\net7.0-windows10.0.17763.0\win-x64\Obfuscated\ModInstallerCMD.dll&quot;" />
+
+		<Exec Command="&quot;..\..\FCModdingCertificate\signtool.exe&quot; sign /fd sha256 /td sha256 /v /f &quot;..\..\FCModdingCertificate\JakubMarecekSPC.pfx&quot; /p mWHVex0GNQo9K9dzVrO5BL5AEThqXI /tr http://timestamp.digicert.com &quot;..\bin\net7.0-windows10.0.17763.0\win-x64\Obfuscated\ModInstallerData.dll&quot;" />
+
+		<Exec Command="copy &quot;..\bin\net7.0-windows10.0.17763.0\win-x64\Obfuscated\ModInstallerCMD.dll&quot; &quot;..\ModInstallerCMDLib\obj\Release\net7.0-windows10.0.17763.0\win-x64\ModInstallerCMD.dll&quot;" />
+		<Exec Command="copy &quot;..\bin\net7.0-windows10.0.17763.0\win-x64\Obfuscated\ModInstallerData.dll&quot; &quot;..\bin\net7.0-windows10.0.17763.0\win-x64\ModInstallerData.dll&quot;" />
+	</Target>-->
+
+</Project>

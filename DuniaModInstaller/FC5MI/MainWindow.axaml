@@ -1,0 +1,527 @@
+﻿<!-- 
+ * Far Cry 5 Mod Installer
+ * Copyright (C) 2020  Jakub Mareček (info@jakubmarecek.cz)
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with Mod Installer.  If not, see <https://www.gnu.org/licenses/>.
+ -->
+
+<Window x:Class="FC5ModInstaller.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FC5ModInstaller"
+        xmlns:globalCt="clr-namespace:FCModInstaller"
+        xmlns:wpf1="clr-namespace:TheArtOfDev.HtmlRenderer.Avalonia;assembly=ModInstallerData"
+        xmlns:globalData="using:ModInstallerData"
+        x:CompileBindings="True"
+        mc:Ignorable="d"
+		ExtendClientAreaToDecorationsHint="True"
+		ExtendClientAreaChromeHints="NoChrome"
+		ExtendClientAreaTitleBarHeightHint="-1"
+        Title="Far Cry 5 Mod Installer" Height="900" Width="1600" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded"
+        Icon="avares://DuniaModInstaller/FC5MI/farcry5.ico" Name="mainWindow" Closing="MainWindow_Closing" KeyDown="Window_KeyDown" CanResize="True"  SizeChanged="mainWindow_SizeChanged" MinHeight="500"
+        Background="Black" Deactivated="MainWindow_Deactivated">
+
+	<Window.Styles>
+		<StyleInclude Source="avares://DuniaModInstaller/FC5MI/Style.axaml" />
+
+		<Style Selector="Grid#animGrid.FadeInAnim">
+			<Style Selector="^ Grid#bg">
+				<Setter Property="Opacity" Value="1" />
+			</Style>
+			<Style Selector="^ Ellipse">
+				<Style.Animations>
+					<Animation Duration="0:0:0.1" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="IsVisible" Value="True"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+		</Style>
+		<Style Selector="Grid#animGrid.FadeOutAnim">
+			<Style Selector="^ Grid#bg">
+				<Setter Property="Opacity" Value="0" />
+			</Style>
+			<Style Selector="^ Ellipse">
+				<Style.Animations>
+					<Animation Duration="0:0:0.1" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="IsVisible" Value="False"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+		</Style>
+		<Style Selector="Grid.buttonsEditorIn">
+			<Style Selector="^ Button#buttonEditor1"><Style.Animations><Animation Duration="0:0:0.3" Delay="0:0:0.1" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Button#buttonEditor2"><Style.Animations><Animation Duration="0:0:0.3" Delay="0:0:0.2" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Button#buttonEditor3"><Style.Animations><Animation Duration="0:0:0.3" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Button#buttonEditorBack"><Style.Animations><Animation Duration="0:0:0.3" Delay="0:0:0.4" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame></Animation></Style.Animations></Style>
+
+			<Style Selector="^ Image#topImageEditor">
+				<Style.Animations>
+					<Animation Duration="0:0:0.6" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="1"/>
+						</KeyFrame>
+					</Animation>
+					<Animation Duration="0:0:0.6" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Margin" Value="0,100,0,0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+		</Style>
+		<Style Selector="Grid.buttonsEditorOut">
+			<Style Selector="^ Button#buttonEditor1"><Style.Animations><Animation Duration="0:0:0.3" Delay="0:0:0.3" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Button#buttonEditor2"><Style.Animations><Animation Duration="0:0:0.3" Delay="0:0:0.2" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Button#buttonEditor3"><Style.Animations><Animation Duration="0:0:0.3" Delay="0:0:0.1" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+			<Style Selector="^ Button#buttonEditorBack"><Style.Animations><Animation Duration="0:0:0.3" Delay="0:0:0" IterationCount="1" FillMode="Forward"><KeyFrame Cue="100%"><Setter Property="Opacity" Value="0"/></KeyFrame></Animation></Style.Animations></Style>
+
+			<Style Selector="^ Image#topImageEditor">
+				<Style.Animations>
+					<Animation Duration="0:0:0.6" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Opacity" Value="0"/>
+						</KeyFrame>
+					</Animation>
+					<Animation Duration="0:0:0.6" IterationCount="1" FillMode="Forward">
+						<KeyFrame Cue="100%">
+							<Setter Property="Margin" Value="0,80,0,0"/>
+						</KeyFrame>
+					</Animation>
+				</Style.Animations>
+			</Style>
+		</Style>
+	</Window.Styles>
+
+    <Viewbox Stretch="Uniform">
+		<Grid Height="900" Width="1600">
+			<Grid DragDrop.AllowDrop="True" Name="mainGrid">
+				<Image Source="avares://DuniaModInstaller/FC5MI/Resources/Backgrounds/tx_mainmenu_fc5.jpg" Name="backgroundImage" VerticalAlignment="Top" HorizontalAlignment="Left" Height="900" Width="1600" />
+
+				<Image Source="{Binding Bitmap, DataType={x:Type globalData:SnowViewModel}}" Stretch="Fill" Name="snow" />
+
+				<Image Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/tx_mainmenu_intaglio_bg.png" VerticalAlignment="Top" HorizontalAlignment="Left" Height="840" Width="1600" Stretch="Fill" />
+				<Image Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/tx_mainmenu_header_1.png" RenderOptions.BitmapInterpolationMode="HighQuality" Stretch="Uniform" Margin="30,17,0,0" Height="50" Width="80" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+				<Image Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/tx_top_line.png" Stretch="Uniform" Margin="30,70,30,0" Height="10" VerticalAlignment="Top"/>
+				<TextBlock Classes="Header_FCZ" Text="FAR CRY 5 MOD INSTALLER" Margin="200,25,200,0" VerticalAlignment="Top" Name="langEntryHeader" PointerPressed="Window_MouseDown" PointerReleased="Window_MouseUp" />
+				<TextBlock Classes="VersionText" Text="Unknown version" Margin="130,35,1000,0" VerticalAlignment="Top" Name="versionText" />
+				<Rectangle Fill="#BB000000" Margin="0,850,0,0" />
+
+				<TextBlock Classes="RewardsListDesc" Margin="500,100,40,0" VerticalAlignment="Top" Text="" Name="editorListColumnDesc" />
+
+				<wpf1:HtmlPanel Name="packageDescription" Margin="0,90,27,0" RenderOptions.BitmapInterpolationMode="HighQuality" VerticalAlignment="Top" HorizontalAlignment="Right" Height="430" Width="945" Background="#3F000000" />
+
+				<Grid IsVisible="False" x:Name="firstRunControls">
+					<Button Classes="ControlButton" Content="X" Name="closeFRButton" Margin="0,20,30,0" Click="Button_exit_Click" />
+					<Image Classes="CenterLine" Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/tx_center_line.png" Stretch="Uniform" Margin="250,450,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+					<Label Classes="Header_line_2" Content="Select language" Margin="26,100,1010,0" VerticalAlignment="Top" />
+					<ScrollViewer Margin="26,140,0,85" HorizontalAlignment="Left" Width="580">
+						<ItemsControl x:Name="fric_langs">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" Click="Button_fric_langs_Click" PointerEntered="fric_langs_Button_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+					<Label Classes="Header_line_2" Content="Description" Margin="630,100,33,0" VerticalAlignment="Top" />
+
+					<Label Classes="Header_line_2" Content="Select settings file" Margin="630,420,33,0" VerticalAlignment="Top" Name="fi_settings_header" />
+					<ScrollViewer Margin="0,470,27,85" HorizontalAlignment="Right" Width="945">
+						<ItemsControl x:Name="fric_settings">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" Click="Button_fric_settings_Click" PointerEntered="fric_Button_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+					<Grid Margin="10,850,10,0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+
+						<globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_33.png" x:Name="button_fi_continue" Click="Button_fi_continue_Click" >CONTINUE</globalCt:NavButton>
+					</Grid>
+				</Grid>
+
+				<Grid IsVisible="false" x:Name="mainControls">
+					<Grid IsVisible="false" x:Name="mainControlsMain">
+						<Button Classes="ControlButtonUpd" Content="U" Name="UpdateButton" Margin="0,20,180,0" IsVisible="False" Click="UpdatesButton_Click" Tag="button_updates"  PointerEntered="Button_editor_MouseEnter" />
+						<Button Classes="ControlButton" Content="&lt;" Name="expandButton" Margin="0,20,130,0" Click="expandButton_Click" Tag="button_expand"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+						<Button Classes="ControlButton" Content="_" Name="minimizeButton" Margin="0,20,80,0" Click="MinimizeButton_Click" />
+						<Button Classes="ControlButton" Content="X" Name="closeButton" Margin="0,20,30,0" Click="Button_exit_Click" />
+						<globalCt:MITextBox Classes="TextBox" Margin="30,90,0,0" Name="search_input" Tag="Search packages..." TextChanged="Search_input_TextChanged" PointerEntered="Search_input_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+
+						<Grid Classes="ExtendMenuBg" Margin="0,15,175,0" Height="50" Width="300" HorizontalAlignment="Right" VerticalAlignment="Top" Name="ExpandMenu" IsVisible="False">
+							<Button Classes="ControlButton" Content="D" Name="ClearButton" Margin="0,5,255,0" Click="Button_clear_Click" Tag="button_clear"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="I" Name="InstalledButton" Margin="0,5,205,0" Click="InstalledButton_Click" Tag="button_installed"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="T" Name="PresetButton" Margin="0,5,155,0" Click="PresetButton_Click" Tag="button_preset"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="S" Name="SavesButton" Margin="0,5,105,0" Click="SavesButton_Click" Tag="button_saves"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="P" Name="PatchButton" Margin="0,5,55,0" Click="PatchButton_Click" Tag="button_patch"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+							<Button Classes="ControlButton" Content="?" Name="wikiButton" Margin="0,5,5,0" Click="WikiButton_Click" Tag="button_wiki"  PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+						</Grid>
+
+						<Grid Margin="10,850,10,0">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="*" />
+								<ColumnDefinition Width="*" />
+							</Grid.ColumnDefinitions>
+
+							<globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_17.png" Tag="button_pack" Click="Button_pack_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_pack" HorizontalAlignment="Left">INSTALL</globalCt:NavButton>
+							<globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_20.png" Tag="button_conflicting" Click="button_conflicting_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_conflicting" HorizontalAlignment="Left" IsVisible="False">TOGGLE CONFLICTS</globalCt:NavButton>
+							<globalCt:NavButton Grid.Column="1" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_19.png" Tag="button_editor" Click="Button_editor_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_editor" HorizontalAlignment="Center" >EDITORS</globalCt:NavButton>
+							<globalCt:NavButton Grid.Column="2" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_25.png" Tag="button_restore" Click="Button_restore_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_restore" HorizontalAlignment="Center" >RESTORE PATCH</globalCt:NavButton>
+							<globalCt:NavButton Grid.Column="3" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_46.png" Tag="button_scripts" Click="button_scripts_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_scripts" HorizontalAlignment="Center" >SCRIPTS</globalCt:NavButton>
+							<globalCt:NavButton Grid.Column="4" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_33.png" Tag="button_run" Click="Button_run_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_run" >RUN THE GAME</globalCt:NavButton>
+						</Grid>
+					</Grid>
+
+					<Grid IsVisible="False" x:Name="mainControlsInstalledPkgs">
+						<Button Classes="ControlButton" Content="X" Name="button_ipclose" Margin="0,20,30,0" Click="button_ipclose_Click" />
+
+						<Grid Margin="10,850,10,0">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*" />
+							</Grid.ColumnDefinitions>
+
+							<globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_33.png" x:Name="button_ip_apply" Click="button_ip_apply_Click" HorizontalAlignment="Left">SELECT IN MOD INSTALLER</globalCt:NavButton>
+						</Grid>
+					</Grid>
+
+					<Image Classes="CenterLine" Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/tx_center_line.png" Stretch="Uniform" Margin="250,450,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+					<Label Classes="Header_line_2" Content="Package options" Margin="630,525,27,0" VerticalAlignment="Top" Name="packageOptionHeader" />
+
+					<ScrollViewer Margin="0,570,27,0" VerticalAlignment="Top" HorizontalAlignment="Right" Width="945" Height="200" Name="packageOptionScrollView">
+						<StackPanel Orientation="Vertical" Name="internalOptionsList">
+							<!--<ContentControl Classes="SelectButtonOuter}" Margin="0,0,0,0" Name="packageOption0">
+                            <Grid>
+                                <TextBlock Classes="SelectButtonName}" Text="Package option name" Name="packageOptionName0" />
+                                <TextBlock Classes="SelectButtonText}" Text="__value__" Name="packageOptionSelected0" />
+                                <Grid Classes="SelectButtonControls}">
+                                    <Grid Classes="SelectButtonControlsInner}">
+                                        <Button Classes="SelectButtonArrow}" Click="ButtonArrowOptionLeft_Click" Tag="0" />
+                                        <StackPanel Classes="SelectButtonStack}" Name="packageOptionPanel0">
+                                            <Rectangle Classes="SelectButtonRect}" />
+                                        </StackPanel>
+                                        <Button Classes="SelectButtonArrow2}" Click="ButtonArrowOptionRight_Click" Tag="0" />
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </ContentControl>-->
+						</StackPanel>
+					</ScrollViewer>
+
+					<ScrollViewer Margin="26,140,0,85" HorizontalAlignment="Left" Width="580">
+						<ItemsControl x:Name="ic">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" Click="Button_Click" PointerPressed="Button_MouseDoubleClick" PointerEntered="Button_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+					<Grid Name="noPkgsText" Margin="26,140,0,85" HorizontalAlignment="Left" Width="580" VerticalAlignment="Top" IsVisible="False">
+						<TextBlock Classes="NoPkgs" Name="noPkgsTextC1" Margin="20,100,20,0" Cursor="Hand" PointerReleased="noPkgsText_Click" />
+						<TextBlock Classes="NoPkgs" Name="noPkgsTextC2" Margin="20,250,20,0" />
+					</Grid>
+					<!--
+                <Label Classes="Header_line}" Content="Settings" Margin="30,680,720,0" VerticalAlignment="Top" Name="langEntrySettings" />
+                <Button Classes="SelectButton}" Name="fatPath" Content="__path__" Margin="30,725,0,0" Click="FatPath_Click" Tag="Select patch.fat file..." MouseEnter="FatPath_MouseEnter" MouseLeave="FatPath_MouseLeave"/>
+                
+            <ContentControl Classes="SelectButtonOuter}" Margin="30,725,0,0" MouseEnter="ContentControl_MouseEnter" MouseLeave="ContentControl_MouseLeave">
+                <Grid>
+                    <TextBlock Classes="SelectButtonName}" Text="Use my rewards" Name="langEntryRewards" />
+                    <TextBlock Classes="SelectButtonText}" Text="__value__" Name="select1_name" />
+                    <Grid Classes="SelectButtonControls}">
+                        <Grid Classes="SelectButtonControlsInner}">
+                            <Button Classes="SelectButtonArrow}" Click="select_Click" />
+                            <StackPanel Classes="SelectButtonStack}">
+                                <Rectangle Classes="SelectButtonRect}" Name="select1_sel1" />
+                                <Rectangle Classes="SelectButtonRect}" Name="select1_sel2" />
+                            </StackPanel>
+                            <Button Classes="SelectButtonArrow2}" Click="select_Click" />
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </ContentControl>
+-->
+				</Grid>
+
+				<Grid IsVisible="False" x:Name="scriptsControls">
+					<Button Classes="ControlButton" Content="X" Name="button_scrclose" Margin="0,20,30,0" Click="button_scrclose_Click" />
+					<globalCt:MITextBox Classes="TextBox" Margin="30,90,0,0" Name="script_search_input" Tag="Search packages..." TextChanged="script_search_input_TextChanged" PointerEntered="Search_input_MouseEnter" PointerExited="Button_editor_MouseLeave" />
+				</Grid>
+
+				<Grid IsVisible="False" x:Name="wikiControls">
+					<Button Classes="ControlButton" Content="X" Name="button_wclose" Margin="0,20,30,0" Click="Button_wclose_Click" />
+					<Image Classes="CenterLine" Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/tx_center_line.png" Stretch="Uniform" Margin="250,450,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+					<ScrollViewer Margin="26,100,0,85" HorizontalAlignment="Left" Width="580">
+						<ItemsControl x:Name="wic">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" PointerEntered="wButton_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+				</Grid>
+
+				<Grid IsVisible="False" x:Name="selectEditorControls">
+					<Image Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/tx_mainmenu_header_1.png" Stretch="Uniform" Margin="0,80,0,0" Height="141" VerticalAlignment="Top" Name="topImageEditor" />
+					<Button Classes="InformButton" Margin="0,260,0,0" Opacity="0" Tag="0" Name="buttonEditor1" Click="buttonsEditor_Click" HorizontalAlignment="Center">text</Button>
+					<Button Classes="InformButton" Margin="0,330,0,0" Opacity="0" Tag="1" Name="buttonEditor2" Click="buttonsEditor_Click" HorizontalAlignment="Center">text</Button>
+					<Button Classes="InformButton" Margin="0,400,0,0" Opacity="0" Tag="2" Name="buttonEditor3" Click="buttonsEditor_Click" HorizontalAlignment="Center">text</Button>
+					<Button Classes="InformButton" Margin="0,470,0,0" Opacity="0" Tag="10" Name="buttonEditorBack" Click="buttonsEditor_Click" HorizontalAlignment="Center">text</Button>
+					<TextBlock Classes="DialogHeader" Text="text" Margin="0,720,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" Name="langEntrySelEditor" />
+				</Grid>
+
+				<Grid IsVisible="False" x:Name="rewardEditorControls">
+					<Button Classes="ControlButton" Content="X" Name="button_reclose" Margin="0,20,30,0" Click="Button_reclose_Click" />
+					<globalCt:MITextBox Classes="TextBox" Margin="30,90,0,0" Name="rewardsListSearch" Tag="Search..." TextChanged="rewardsListSearch_TextChanged" />
+
+					<ScrollViewer Margin="30,140,30,90">
+						<ItemsRepeater Name="rewardsList">
+							<ItemsRepeater.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:RewardEntry}">
+									<Grid Margin="0,2" Classes.editorRowEdited="{Binding Edited}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="1200"></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+										</Grid.ColumnDefinitions>
+										<TextBlock Text="{Binding Name}" Tag="rewardname" Classes="RewardsListText" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding Money}" Grid.Column="1" Tag="money" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding RP}" Grid.Column="2" Tag="rp" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding Perks}" Grid.Column="3" Tag="perks" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+									</Grid>
+								</DataTemplate>
+							</ItemsRepeater.ItemTemplate>
+						</ItemsRepeater>
+					</ScrollViewer>
+
+					<Grid Margin="10,850,10,0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+
+						<globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_28.png" x:Name="button_resave" Click="Button_resave_Click" HorizontalAlignment="Left">SAVE REWARDS</globalCt:NavButton>
+						<globalCt:NavButton Grid.Column="1" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_211.png" x:Name="button_redelete" Click="button_redelete_Click" HorizontalAlignment="Left">DELETE REWARDS</globalCt:NavButton>
+					</Grid>
+				</Grid>
+
+				<Grid IsVisible="False" x:Name="weaponsEditorControls">
+					<Button Classes="ControlButton" Content="X" Name="button_weclose" Margin="0,20,30,0" Click="button_weclose_Click" />
+					<globalCt:MITextBox Classes="TextBox" Margin="30,90,0,0" Name="weaponsListSearch" Tag="Search..." TextChanged="weaponsListSearch_TextChanged" />
+
+					<ScrollViewer Margin="30,140,30,90">
+						<ItemsRepeater Name="weaponsList">
+							<ItemsRepeater.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:WeaponEntry}">
+									<Grid Margin="0,2" Classes.editorRowEdited="{Binding Edited}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="800"></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+										</Grid.ColumnDefinitions>
+										<TextBlock Text="{Binding Name}" Tag="weapname" Classes="RewardsListText" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding FireRate}" Grid.Column="1" Tag="firerate" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding MagSize}" Grid.Column="2" Tag="magsize" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding MagSizeExtended}" Grid.Column="3" Tag="magsizeextended" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding Damage}" Grid.Column="4" Tag="damage" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding DamageSpecial}" Grid.Column="5" Tag="damageSpecial" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding UseBulletPhysic}" Grid.Column="6" Tag="useBulletPhysic" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding BulletSpeed}" Grid.Column="7" Tag="bulletSpeed" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding BulletGravity}" Grid.Column="8" Tag="bulletGravity" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding BulletDropDistance}" Grid.Column="9" Tag="bulletDropDistance" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding NearFOV}" Grid.Column="10" Tag="nearFOV" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+									</Grid>
+								</DataTemplate>
+							</ItemsRepeater.ItemTemplate>
+						</ItemsRepeater>
+					</ScrollViewer>
+
+					<Grid Margin="10,850,10,0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+
+						<globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_28.png" x:Name="button_wesave" Click="button_wesave_Click" HorizontalAlignment="Left">SAVE WEAPONS</globalCt:NavButton>
+						<globalCt:NavButton Grid.Column="1" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_211.png" x:Name="button_wedelete" Click="button_wedelete_Click" HorizontalAlignment="Left">DELETE WEAPONS</globalCt:NavButton>
+					</Grid>
+				</Grid>
+
+				<Grid IsVisible="False" x:Name="sightsEditorControls">
+					<Button Classes="ControlButton" Content="X" Name="button_seclose" Margin="0,20,30,0" Click="Button_seclose_Click" />
+
+					<ScrollViewer Margin="30,140,30,90">
+						<ItemsRepeater Name="sightsList">
+							<ItemsRepeater.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:SightEntry}">
+									<Grid Margin="0,2" Classes.editorRowEdited="{Binding Edited}">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="700"></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+											<ColumnDefinition></ColumnDefinition>
+										</Grid.ColumnDefinitions>
+										<TextBlock Text="{Binding Name}" Tag="sightname" Classes="RewardsListText" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding ZoomFOV}" Grid.Column="1" Tag="zoomfov" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding ZoomFOV2X}" Grid.Column="2" Tag="zoomfov2x" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding ZoomNearFOV}" Grid.Column="3" Tag="zoomnearfov" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding ZoomNearFOV2X}" Grid.Column="4" Tag="zoomnearfov2x" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding HoldBreath}" Grid.Column="5" Tag="holdbreath" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding CanSwitch}" Grid.Column="6" Tag="canswitch" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding LookSpeedMultiplierIronsight}" Grid.Column="7" Tag="lookspeedmultiplierironsight" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+										<NumericUpDown Value="{Binding LookSpeedMultiplierIronsightMouse}" Grid.Column="8" Tag="lookspeedmultiplierironsightmouse" Classes="RewardsNumUpDown" PointerEntered="TextBox_MouseEnter" PointerExited="TextBox_MouseLeave" />
+									</Grid>
+								</DataTemplate>
+							</ItemsRepeater.ItemTemplate>
+						</ItemsRepeater>
+					</ScrollViewer>
+
+					<Grid Margin="10,850,10,0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+
+						<globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_28.png" x:Name="button_sesave" Click="Button_sesave_Click" HorizontalAlignment="Left">SAVE SIGHTS</globalCt:NavButton>
+						<globalCt:NavButton Grid.Column="1" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_211.png" x:Name="button_sedelete" Click="button_sedelete_Click" HorizontalAlignment="Left">DELETE SIGHTS</globalCt:NavButton>
+					</Grid>
+				</Grid>
+
+				<Grid IsVisible="False" x:Name="savesControls">
+					<Button Classes="ControlButton" Content="X" Name="closeButton2" Margin="0,20,30,0" Click="Button_sexit_Click" />
+					<Button Classes="ControlButton" Content="P" Name="profilePath" Margin="0,20,80,0" Click="ProfilePath_Click" PointerEntered="ProfilePath_MouseEnter" PointerExited="ProfilePath_MouseLeave" />
+					<Image Classes="CenterLine" Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/tx_center_line.png" Stretch="Uniform" Margin="250,450,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+					<ScrollViewer Margin="26,100,0,80" HorizontalAlignment="Left" Width="580">
+						<ItemsControl x:Name="savesList">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="{x:Type globalData:ListButton}">
+									<Button globalCt:BindableStyleClasses.Classes="{Binding ButtonStyle}" Content="{Binding ButtonContent}" Tag="{Binding ButtonID}" Margin="0,0,0,5" Click="sButton_Click" PointerEntered="sButton_MouseEnter" />
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+
+					<!--<Label Classes="Header_line}" Content="Profile path" Margin="30,730,1010,0" VerticalAlignment="Top" Name="langEntryProfile" />
+                <Button Classes="SelectButton}" Name="profilePath" Content="__path__" Margin="30,775,0,0" Click="ProfilePath_Click" Tag="Select your profile path..." MouseEnter="ProfilePath_MouseEnter" MouseLeave="ProfilePath_MouseLeave"/>-->
+
+					<Label Classes="Header_line_2" Content="Last selected slot" Margin="630,730,27,0" VerticalAlignment="Top" Name="langEntryLastSave" />
+					<TextBlock Classes="SavesLastSave" Margin="630,780,27,0" VerticalAlignment="Top" Text="__last_save__" Name="lastSave" />
+
+					<Grid Margin="10,850,10,0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="*" />
+						</Grid.ColumnDefinitions>
+
+						<globalCt:NavButton Grid.Column="0" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_30.png" HorizontalAlignment="Left" Tag="button_sadd" Click="Button_sadd_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_sadd">ADD CURRENT SAVE</globalCt:NavButton>
+						<globalCt:NavButton Grid.Column="1" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_211.png" HorizontalAlignment="Left" Tag="button_sdel" Click="Button_sdel_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_sdel">DELETE SELECTED</globalCt:NavButton>
+						<globalCt:NavButton Grid.Column="2" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_19.png" HorizontalAlignment="Left" Tag="button_sren" Click="Button_sren_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_sren">RENAME SELECTED</globalCt:NavButton>
+						<globalCt:NavButton Grid.Column="3" Classes="NavButton" Image="avares://DuniaModInstaller/FC5MI/Resources/Keybindings/tx_key_33.png" Tag="button_run" Click="Button_run_Click" PointerEntered="Button_editor_MouseEnter" PointerExited="Button_editor_MouseLeave" x:Name="button_run2">RUN THE GAME</globalCt:NavButton>
+					</Grid>
+				</Grid>
+
+				<Grid Background="#BB000000" Margin="0,0,0,0" Name="headerPictureViewerBg" PointerReleased="HeaderPictureViewerBg_MouseUp" IsVisible="False" />
+				<TextBlock Classes="Header_FCZ" Text="Drop the file here to install the package" Margin="100,350,100,0" Height="200" VerticalAlignment="Top" Name="packageInstallText" IsVisible="False" />
+				<Image Stretch="Fill" Margin="100,100,100,100" Name="headerPictureViewer" IsVisible="False" PointerReleased="HeaderPictureViewerBg_MouseUp" >
+					<Image.OpacityMask>
+						<ImageBrush Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/viewer_mask.png" />
+					</Image.OpacityMask>
+				</Image>
+			</Grid>
+			<Grid Name="animGrid" IsVisible="false">
+				<Grid Name="bg" Background="#BB000000" Height="900" Width="1600">
+					<Grid Height="550" Width="1310">
+						<Grid Name="resizeGrid" Width="1310">
+							<Ellipse Name="dialogBg1" IsVisible="False" Classes="DialogBackground" Height="550" Width="550" Margin="-200,0,0,0" />
+							<Ellipse Name="dialogBg2" IsVisible="False" Classes="DialogBackground" Height="550" Width="550" />
+							<Ellipse Name="dialogBg3" IsVisible="False" Classes="DialogBackground" Height="550" Width="550" Margin="200,0,0,0" />
+
+							<Grid Height="350" Width="1000">
+								<Grid.Background>
+									<SolidColorBrush Color="#EE000000"/>
+								</Grid.Background>
+							</Grid>
+							<Grid Margin="1155,0,0,0" Height="350" Width="155">
+								<Grid.Background>
+									<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%" >
+										<GradientStop Color="Black" Offset="0" />
+										<GradientStop Color="#00000000" Offset="1" />
+									</LinearGradientBrush>
+								</Grid.Background>
+							</Grid>
+							<Grid Margin="-1155,0,0,0" Height="350" Width="155">
+								<Grid.Background>
+									<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%" >
+										<GradientStop Color="#00000000" Offset="0" />
+										<GradientStop Color="Black" Offset="1" />
+									</LinearGradientBrush>
+								</Grid.Background>
+							</Grid>
+						</Grid>
+						<Grid Height="350" Width="1000">
+							<TextBlock Classes="DialogHeader" Name="dialog_header" Text="SOME HEADER" Margin="0,0,0,269" />
+							<TextBlock Classes="DialogDesc" Name="dialog_desc" Text="Smaller description" Margin="10,62,10,181" Height="NaN" TextWrapping="Wrap" />
+							<TextBox Classes="DialogTextBox" Margin="300,120,0,0" Name="dialog_input" />
+							<Image Name="btnimage" Source="avares://DuniaModInstaller/FC5MI/Resources/Textures/tx_inventory_line_1.png" Margin="0,174,284,161" HorizontalAlignment="Right" Width="435" />
+							<globalCt:NavButton Classes="DialogButton" Margin="300,200,0,0" Name="button_ok" Click="button_ok_Click">Button OK</globalCt:NavButton>
+							<globalCt:NavButton Classes="DialogButton" Margin="300,245,0,0" Name="button_nok" Click="button_nok_Click">Button NOK</globalCt:NavButton>
+							<globalCt:NavButton Classes="DialogButton" Margin="300,120,0,0" Name="button_cancel" Click="button_cancel_Click" IsVisible="False">Button cancel</globalCt:NavButton>
+							<ContentControl Classes="LoadingPicture1" Name="loadingPic1" Margin="389,210,389,55" IsVisible="False" />
+							<ContentControl Classes="LoadingPicture2" Name="loadingPic2" Margin="389,210,389,55" IsVisible="False" />
+							<ContentControl Classes="LoadingPicture3" Name="loadingPic3" Margin="389,180,389,50" IsVisible="False" />
+							<Path Width="120" Height="120" Margin="0,154,0,0" Stroke="White" StrokeThickness="3" x:Name="progressBar" IsVisible="False" />
+						</Grid>
+					</Grid>
+				</Grid>
+			</Grid>
+		</Grid>
+    </Viewbox>
+</Window>

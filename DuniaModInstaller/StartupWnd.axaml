@@ -1,0 +1,350 @@
+﻿<!-- 
+ * Far Cry Mod Installer
+ * Copyright (C) 2020  Jakub Mareček (info@jakubmarecek.cz)
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with Mod Installer.  If not, see <https://www.gnu.org/licenses/>.
+ -->
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="FCModInstaller.StartupWnd"
+        xmlns:local="clr-namespace:FCModInstaller"
+        x:CompileBindings="True"
+		ExtendClientAreaToDecorationsHint="True"
+		ExtendClientAreaChromeHints="NoChrome"
+		ExtendClientAreaTitleBarHeightHint="-1"
+        Title="Far Cry Mod Installer" Height="600" Width="1000" Background="#000" CanResize="False" WindowStartupLocation="CenterScreen" Loaded="Window_Loaded" Icon="avares://DuniaModInstaller/fcmi.ico">
+
+	<!--SystemDecorations="BorderOnly"-->
+
+	<Window.Styles>
+		<StyleInclude Source="avares://UILibrary/StyleBase.axaml" />
+
+		<Style Selector="local|MenuButton.MainButton">
+			<Setter Property="Height" Value="120"/>
+			<Setter Property="Width" Value="500"/>
+			<Setter Property="HorizontalAlignment" Value="Left"/>
+			<Setter Property="VerticalAlignment" Value="Top"/>
+			<Setter Property="Cursor" Value="Hand" />
+
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="local:MenuButton">
+						<Grid>
+							<Rectangle Fill="#888" />
+
+							<Image Stretch="UniformToFill" VerticalAlignment="Center" Source="{Binding Path=(local:MenuButton.ImageBackground), RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}}" />
+
+							<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+								<Image Height="{Binding Path=(local:MenuButton.ImageLogoHeight), RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}}" Source="{Binding Path=(local:MenuButton.ImageLogo), RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}}" />
+								<TextBlock Text="{TemplateBinding Content}" Margin="20,0,0,0" FontSize="26" Foreground="White" FontFamily="avares://DuniaModInstaller/Resources/Fonts/FCT-Titling.ttf#TitlingGothicFB" />
+							</StackPanel>
+
+							<Grid Background="Black" Opacity="0" Name="op">
+								<Grid.Transitions>
+									<Transitions>
+										<DoubleTransition Property="Opacity" Duration="0:0:0.3"/>
+									</Transitions>
+								</Grid.Transitions>
+							</Grid>
+
+							<TextBlock Name="notAvail" IsVisible="False" Text="{Binding Path=(local:MenuButton.NotAvailTxt), RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="45" Foreground="#ff3333" FontFamily="avares://DuniaModInstaller/Resources/Fonts/FCT-Titling.ttf#TitlingGothicFB">
+								<TextBlock.RenderTransform>
+									<RotateTransform Angle="-10" />
+								</TextBlock.RenderTransform>
+							</TextBlock>
+
+							<Border BorderThickness="1" BorderBrush="#000" />
+						</Grid>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+			<Style Selector="^[IsEnabled=false] TextBlock#notAvail">
+				<Setter Property="IsVisible" Value="True" />
+			</Style>
+			<Style Selector="^[IsEnabled=false] Grid#op">
+				<Setter Property="Opacity" Value=".5" />
+			</Style>
+			<Style Selector="^:not(:pointerover) Grid#op">
+				<Setter Property="Opacity" Value=".5" />
+			</Style>
+		</Style>
+		<Style Selector="StackPanel#btns:not(:pointerover) local|MenuButton.MainButton[IsEnabled=true] Grid#op">
+			<Setter Property="Opacity" Value="0" />
+		</Style>
+
+		<Style Selector="Button.ChromeBtn">
+			<Setter Property="HorizontalAlignment" Value="Right"/>
+			<Setter Property="Margin" Value="0,0,0,0"/>
+			<Setter Property="VerticalAlignment" Value="Top"/>
+			<Setter Property="Height" Value="35"/>
+			<Setter Property="Width" Value="50"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Content" Value="" />
+
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Grid>
+							<Rectangle Fill="#01000000" Name="bg">
+								<Rectangle.Transitions>
+									<Transitions>
+										<BrushTransition Property="Fill" Duration="0:0:0.1"/>
+									</Transitions>
+								</Rectangle.Transitions>
+							</Rectangle>
+							<Path
+                                Width="15"
+                                Height="15"
+                                Name="CloseIcon"
+								IsVisible="False"
+                                StrokeThickness="1"
+                                Stretch="Uniform"
+                                Data="M312.1 375c9.369 9.369 9.369 24.57 0 33.94s-24.57 9.369-33.94 0L160 289.9l-119 119c-9.369 9.369-24.57 9.369-33.94 0s-9.369-24.57 0-33.94L126.1 256L7.027 136.1c-9.369-9.369-9.369-24.57 0-33.94s24.57-9.369 33.94 0L160 222.1l119-119c9.369-9.369 24.57-9.369 33.94 0s9.369 24.57 0 33.94L193.9 256L312.1 375z"
+                                Fill="#ccc">
+							</Path>
+							<Path
+                                Width="22"
+                                Height="22"
+								Margin="0,5,0,0"
+                                Name="CloudIcon"
+								IsVisible="False"
+                                StrokeThickness="1"
+                                Stretch="Uniform"
+                                Data="M543.348 214.469C543.475 212.285 544 210.217 544 208C544 146.145 493.855 96 432 96C420.594 96 409.807 98.207 399.438 101.377C368.885 59.506 319.801 32 264 32C170.801 32 95.412 107.928 96.08 200.793C40.236 220.607 0 273.363 0 336C0 415.529 64.471 480 144 480H504C579.111 480 640 419.109 640 344C640 282.668 599.135 231.428 543.348 214.469ZM504 432H144C91.064 432 48 388.934 48 336C48 295.797 73.771 259.641 112.131 246.029L144.32 234.607C144.047 195.984 144.096 201.461 144.027 197.436C145.395 132.445 198.688 80 264 80C302.396 80 337.629 98.104 360.662 129.67L380.799 157.268L413.471 147.279C462.334 132.338 497.697 172.838 495.428 211.68L493.234 249.402L529.387 260.393C566.838 271.777 592 305.377 592 344C592 392.523 552.523 432 504 432ZM391.031 271.031L344 318.062V192C344 178.75 333.25 168 320 168S296 178.75 296 192V318.062L248.969 271.031C239.594 261.656 224.406 261.656 215.031 271.031S205.656 295.594 215.031 304.969L303.031 392.969C305.24 395.178 307.889 396.926 310.818 398.145C313.752 399.359 316.865 400 320 400S326.248 399.359 329.182 398.145C332.111 396.926 334.76 395.178 336.969 392.969L424.969 304.969C434.344 295.594 434.344 280.406 424.969 271.031S400.406 261.656 391.031 271.031Z"
+                                Fill="#ccc">
+							</Path>
+						</Grid>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+			<Style Selector="^:pointerover Rectangle#bg">
+				<Setter Property="Fill" Value="#333" />
+			</Style>
+			<Style Selector="^:pressed Rectangle#bg">
+				<Setter Property="Fill" Value="#111" />
+			</Style>
+			<Style Selector="^.Close Path#CloseIcon">
+				<Setter Property="IsVisible" Value="True" />
+			</Style>
+			<Style Selector="^.Sync Path#CloudIcon">
+				<Setter Property="IsVisible" Value="True" />
+			</Style>
+		</Style>
+
+		<Style Selector="TextBlock.SmallTextO">
+			<Setter Property="Foreground" Value="#ff9900" />
+		</Style>
+
+		<Style Selector="TextBlock.SmallTextLink">
+			<Setter Property="TextDecorations" Value="Underline" />
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<Style Selector="Grid.MainGrids">
+			<Setter Property="Height" Value="120"/>
+			<Setter Property="Width" Value="500"/>
+		</Style>
+
+		<Style Selector="Button.AddBtn">
+			<Setter Property="HorizontalAlignment" Value="Right"/>
+			<Setter Property="Margin" Value="0,0,0,0"/>
+			<Setter Property="VerticalAlignment" Value="Top"/>
+			<Setter Property="Height" Value="120"/>
+			<Setter Property="Width" Value="50"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Content" Value="" />
+
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Grid>
+							<Rectangle Fill="#55000000" Name="bg">
+								<Rectangle.Transitions>
+									<Transitions>
+										<BrushTransition Property="Fill" Duration="0:0:0.1"/>
+									</Transitions>
+								</Rectangle.Transitions>
+							</Rectangle>
+							<Path
+                                Width="30"
+                                Height="30"
+                                x:Name="CheckMark"
+                                StrokeThickness="1"
+                                Stretch="Uniform"
+                                Data="M432 256C432 269.3 421.3 280 408 280h-160v160c0 13.25-10.75 24.01-24 24.01S200 453.3 200 440v-160h-160c-13.25 0-24-10.74-24-23.99C16 242.8 26.75 232 40 232h160v-160c0-13.25 10.75-23.99 24-23.99S248 58.75 248 72v160h160C421.3 232 432 242.8 432 256z"
+                                Fill="#fff">
+							</Path>
+						</Grid>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+			<Style Selector="^:pointerover Rectangle#bg">
+				<Setter Property="Fill" Value="#ff000000" />
+			</Style>
+		</Style>
+	</Window.Styles>
+
+	<Viewbox Stretch="Uniform">
+		<Grid Height="600" Width="1000" Background="#1e1e1e">
+			<Grid PointerPressed="MoveWnd" Background="#01000000" VerticalAlignment="Top" Height="35" />
+			<Button Classes="ChromeBtn Close" Click="ButtonChrome_Click" Tag="0" Margin="0,0,0,0" />
+			<Button Classes="ChromeBtn Sync" Click="ButtonSync_Click" Tag="0" Margin="0,0,50,0" Name="syncBtn"/>
+			<Label Content="Far Cry Mod Installer" Name="appName" Classes="Header" Margin="10,10,0,0" />
+			<TextBlock Text="Select for what Far Cry game you want to install mods:" Name="appDesc" Classes="Lab" Margin="15,60,0,0" />
+			<TextBlock Text="https://fcmodding.com/" Classes="Lab SmallTextLink" Margin="0,40,15,0" HorizontalAlignment="Right" PointerReleased="TextBlock_MouseLeftButtonDown" />
+			<TextBlock Text="Version XXX" Classes="Lab" Margin="0,65,15,0" HorizontalAlignment="Right" Name="verTxt" />
+			<TextBlock Text="New version available!" Classes="Lab SmallTextO" Margin="0,90,15,0" HorizontalAlignment="Right" Name="verTxtUp" />
+			
+			<Grid Name="mainWnd">
+				<StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Name="btns">
+					<StackPanel Orientation="Vertical" VerticalAlignment="Center">
+						<local:MenuButton IsEnabled="False" Content="" x:Name="btnFC2" Tag="fc2" ImageLogoHeight="75" ImageBackground="avares://DuniaModInstaller/Resources/Textures/bg_fc2.jpg" ImageLogo="avares://DuniaModInstaller/Resources/Textures/logo_fc2.png" Click="Button_Click" Classes="MainButton" />
+						<local:MenuButton Content="" x:Name="btnFC3" Tag="fc3" ImageLogoHeight="70" ImageBackground="avares://DuniaModInstaller/Resources/Textures/bg_fc3.jpg" ImageLogo="avares://DuniaModInstaller/Resources/Textures/logo_fc3.png" Click="Button_Click" Classes="MainButton" />
+						<local:MenuButton IsEnabled="False" Content="" x:Name="btnFC3BD" Tag="fc3bd" ImageLogoHeight="110" ImageBackground="avares://DuniaModInstaller/Resources/Textures/bg_fc3bd.jpg" ImageLogo="avares://DuniaModInstaller/Resources/Textures/logo_fc3bd.png" Click="Button_Click" Classes="MainButton" />
+						<local:MenuButton Content="" x:Name="btnFC4" Tag="fc4" ImageLogoHeight="70" ImageBackground="avares://DuniaModInstaller/Resources/Textures/bg_fc4.jpg" ImageLogo="avares://DuniaModInstaller/Resources/Textures/logo_fc4.png" Click="Button_Click" Classes="MainButton" />
+					</StackPanel>
+					<StackPanel Orientation="Vertical" VerticalAlignment="Center">
+						<local:MenuButton Content="" x:Name="btnFCP" Tag="fcp" ImageLogoHeight="100" ImageBackground="avares://DuniaModInstaller/Resources/Textures/bg_fcp.jpg" ImageLogo="avares://DuniaModInstaller/Resources/Textures/logo_fcp.png" Click="Button_Click" Classes="MainButton" />
+						<local:MenuButton Content="" x:Name="btnFC5" Tag="fc5" ImageLogoHeight="90" ImageBackground="avares://DuniaModInstaller/Resources/Textures/bg_fc5.jpg" ImageLogo="avares://DuniaModInstaller/Resources/Textures/logo_fc5.png" Click="Button_Click" Classes="MainButton" />
+						<local:MenuButton Content="" x:Name="btnFCND" Tag="fcnd" ImageLogoHeight="110" ImageBackground="avares://DuniaModInstaller/Resources/Textures/bg_fcnd.jpg" ImageLogo="avares://DuniaModInstaller/Resources/Textures/logo_fcnd.png" Click="Button_Click" Classes="MainButton" />
+						<local:MenuButton Content="" x:Name="btnFC6" Tag="fc6" ImageLogoHeight="70" ImageBackground="avares://DuniaModInstaller/Resources/Textures/bg_fc6.jpg" ImageLogo="avares://DuniaModInstaller/Resources/Textures/logo_fc6.png" Click="Button_Click" Classes="MainButton" />
+					</StackPanel>
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Name="btns2">
+					<StackPanel Orientation="Vertical" VerticalAlignment="Center">
+						<Grid Classes="MainGrids">
+						</Grid>
+						<Grid Classes="MainGrids">
+							<Button Classes="AddBtn" Name="quick_1" Tag="fc3" Click="ButtonAdd_Click" />
+						</Grid>
+						<Grid Classes="MainGrids">
+						</Grid>
+						<Grid Classes="MainGrids">
+							<Button Classes="AddBtn" Name="quick_2" Tag="fc4" Click="ButtonAdd_Click" />
+						</Grid>
+					</StackPanel>
+					<StackPanel Orientation="Vertical" VerticalAlignment="Center">
+						<Grid Classes="MainGrids">
+							<Button Classes="AddBtn" Name="quick_3" Tag="fcp" Click="ButtonAdd_Click" />
+						</Grid>
+						<Grid Classes="MainGrids">
+							<Button Classes="AddBtn" Name="quick_4" Tag="fc5" Click="ButtonAdd_Click" />
+						</Grid>
+						<Grid Classes="MainGrids">
+							<Button Classes="AddBtn" Name="quick_5" Tag="fcnd" Click="ButtonAdd_Click" />
+						</Grid>
+						<Grid Classes="MainGrids">
+							<Button Classes="AddBtn" Name="quick_6" Tag="fc6" Click="ButtonAdd_Click" />
+						</Grid>
+					</StackPanel>
+				</StackPanel>
+			</Grid>
+
+			<Grid Name="exceptionWnd" IsVisible="False">
+				<TextBox Name="errDetails" Margin="15,250,15,70" IsReadOnly="True" />
+
+				<Grid Name="loadingIcon" IsVisible="False" Margin="500,300,0,0" Height="50" Width="50" RenderTransformOrigin="0%,0%" HorizontalAlignment="Left" VerticalAlignment="Top">
+					<Path Stroke="#F28C28" StrokeThickness="10">
+						<Path.Data>
+							<PathGeometry>
+								<PathFigure StartPoint="50,0" IsClosed="False">
+									<ArcSegment RotationAngle="0" SweepDirection="Clockwise" Size="50,50" Point="-50,0" IsLargeArc="False">
+									</ArcSegment>
+								</PathFigure>
+							</PathGeometry>
+						</Path.Data>
+					</Path>
+					<Grid.Styles>
+						<Style Selector="Grid#loadingIcon[IsVisible=True]">
+							<Style.Animations>
+								<Animation Duration="0:0:1" IterationCount="INFINITE">
+									<KeyFrame Cue="0%">
+										<Setter Property="RotateTransform.Angle" Value="0"/>
+									</KeyFrame>
+									<KeyFrame Cue="100%">
+										<Setter Property="RotateTransform.Angle" Value="360"/>
+									</KeyFrame>
+								</Animation>
+							</Style.Animations>
+						</Style>
+					</Grid.Styles>
+				</Grid>
+
+				<TextBlock Text="Far Cry Modding Community" Classes="Lab" Foreground="#777" Margin="15,0,0,25" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+
+				<Button Content="Button 1" Name="buttonExcep1" Classes="CBtn" Click="ButtonExcep1_Click" Margin="0,0,145,20" Width="120" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+				<Button Content="Button 2" Name="buttonExcep2" Classes="CBtn" Click="ButtonExcep2_Click" Margin="0,0,15,20" Width="120" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+			</Grid>
+
+			<Grid Background="#aa000000" Name="dialog" IsVisible="False">
+				<Grid Height="180" Width="700" Name="dialogInnerGrid">
+					<Border Background="#181818" CornerRadius="8" BorderBrush="#F28C28" BorderThickness="1" />
+					<Label Content="title" Name="dialogTitle" Classes="Header" Margin="10,5,0,0" />
+					<TextBlock Text="desc" Name="dialogDesc" Classes="Lab" Margin="15,60,15,0" TextWrapping="Wrap" />
+					<Button Content="OK" Name="dialogBtn1" Classes="CBtn" Click="ButtonDialog_Click" Tag="0" Margin="0,0,10,10" IsVisible="False" Width="120" VerticalAlignment="Bottom" HorizontalAlignment="Right" />
+					<Button Content="OK" Name="dialogBtn2" Classes="CBtn" Click="ButtonDialog_Click" Tag="1" Margin="0,0,145,10" IsVisible="False" Width="120" VerticalAlignment="Bottom" HorizontalAlignment="Right" />
+					<Button Content="OK" Name="dialogBtn3" Classes="CBtn" Click="ButtonDialog_Click" Tag="2" Margin="0,0,275,10" IsVisible="False" Width="120" VerticalAlignment="Bottom" HorizontalAlignment="Right" />
+
+					<Grid Name="dialogSync" IsVisible="False">
+						<TextBlock Text="FTP host:" Name="dialogSyncHostN" Classes="Lab" Margin="50,122,15,0" TextWrapping="Wrap" />
+						<TextBox Name="dialogSyncHost" Margin="200,120,100,0" VerticalAlignment="Top" />
+						<TextBlock Text="FTP user:" Name="dialogSyncUserN" Classes="Lab" Margin="50,162,15,0" TextWrapping="Wrap" />
+						<TextBox Name="dialogSyncUser" Margin="200,160,100,0" VerticalAlignment="Top" />
+						<TextBlock Text="FTP password:" Name="dialogSyncPassN" Classes="Lab" Margin="50,202,15,0" TextWrapping="Wrap" />
+						<TextBox Name="dialogSyncPass" Margin="200,200,100,0" VerticalAlignment="Top" />
+					</Grid>
+
+					<Grid Name="dialogLoadingIcon" IsVisible="False" Margin="0,100,0,0" Height="30" Width="30" RenderTransformOrigin="0%,0%" HorizontalAlignment="Center" VerticalAlignment="Top">
+						<Path Stroke="#F28C28" StrokeThickness="8">
+							<Path.Data>
+								<PathGeometry>
+									<PathFigure StartPoint="30,0" IsClosed="False">
+										<ArcSegment RotationAngle="0" SweepDirection="Clockwise" Size="30,30" Point="-30,0" IsLargeArc="False">
+										</ArcSegment>
+									</PathFigure>
+								</PathGeometry>
+							</Path.Data>
+						</Path>
+						<Grid.Styles>
+							<Style Selector="Grid#dialogLoadingIcon[IsVisible=True]">
+								<Style.Animations>
+									<Animation Duration="0:0:1" IterationCount="INFINITE">
+										<KeyFrame Cue="0%">
+											<Setter Property="RotateTransform.Angle" Value="0"/>
+										</KeyFrame>
+										<KeyFrame Cue="100%">
+											<Setter Property="RotateTransform.Angle" Value="360"/>
+										</KeyFrame>
+									</Animation>
+								</Style.Animations>
+							</Style>
+						</Grid.Styles>
+					</Grid>
+				</Grid>
+				<Grid.Transitions>
+					<Transitions>
+						<DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+					</Transitions>
+				</Grid.Transitions>
+			</Grid>
+
+			<Border BorderThickness="1" BorderBrush="#000" />
+		</Grid>
+	</Viewbox>
+</Window>
